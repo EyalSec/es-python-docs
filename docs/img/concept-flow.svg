@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>How EyalSec watches untrusted data flow from a source, through your code, to a risky sink, and splits into Report or Report and Raise.</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8f9187"/></marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e8b04b"/></marker>
+  </defs>
+  <rect width="960" height="520" fill="#111310"/>
+  <text x="40" y="56" fill="#f2f1ea" font-size="24" font-weight="700">How EyalSec watches your program</text>
+  <text x="40" y="84" fill="#8f9187" font-size="14">It only steps in when data from the outside world reaches a risky action.</text>
+
+  <!-- Source box -->
+  <rect x="40" y="140" width="220" height="150" rx="12" fill="#181a15" stroke="#4a2320"/>
+  <text x="60" y="172" fill="#d64545" font-size="13" font-weight="700" letter-spacing="1">SOURCE</text>
+  <text x="60" y="196" fill="#f2f1ea" font-size="15" font-weight="600">Untrusted data</text>
+  <g font-size="13" fill="#8f9187">
+    <text x="60" y="226">• the network</text>
+    <text x="60" y="250">• a file</text>
+    <text x="60" y="274">• something typed in</text>
+  </g>
+
+  <!-- arrow 1 -->
+  <line x1="266" y1="215" x2="356" y2="215" stroke="#8f9187" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Program box -->
+  <rect x="362" y="140" width="236" height="150" rx="12" fill="#14160f" stroke="#3f4139"/>
+  <text x="382" y="172" fill="#e8b04b" font-size="13" font-weight="700" letter-spacing="1">es-python</text>
+  <text x="382" y="196" fill="#f2f1ea" font-size="15" font-weight="600">Your program</text>
+  <text x="382" y="224" fill="#8f9187" font-size="13">Runs exactly as before,</text>
+  <text x="382" y="244" fill="#8f9187" font-size="13">EyalSec follows the data</text>
+  <text x="382" y="264" fill="#8f9187" font-size="13">as it flows through.</text>
+
+  <!-- watching lens -->
+  <circle cx="480" cy="116" r="16" fill="none" stroke="#e8b04b" stroke-width="2.5"/>
+  <line x1="491" y1="127" x2="502" y2="138" stroke="#e8b04b" stroke-width="3"/>
+  <text x="510" y="120" fill="#e8b04b" font-size="12">watching</text>
+
+  <!-- arrow 2 -->
+  <line x1="604" y1="215" x2="694" y2="215" stroke="#8f9187" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Sink box -->
+  <rect x="700" y="140" width="220" height="150" rx="12" fill="#181a15" stroke="#574413"/>
+  <text x="720" y="172" fill="#e8b04b" font-size="13" font-weight="700" letter-spacing="1">SINK</text>
+  <text x="720" y="196" fill="#f2f1ea" font-size="15" font-weight="600">Risky action</text>
+  <g font-size="13" fill="#8f9187" font-family="monospace">
+    <text x="720" y="226">os.system(…)</text>
+    <text x="720" y="250">db.execute(…)</text>
+    <text x="720" y="274">eval(…)</text>
+  </g>
+
+  <!-- fork down from sink -->
+  <line x1="810" y1="290" x2="810" y2="332" stroke="#e8b04b" stroke-width="2"/>
+  <line x1="810" y1="332" x2="300" y2="332" stroke="#e8b04b" stroke-width="2"/>
+  <line x1="300" y1="332" x2="300" y2="366" stroke="#e8b04b" stroke-width="2" marker-end="url(#arrowC)"/>
+  <line x1="660" y1="332" x2="660" y2="366" stroke="#e8b04b" stroke-width="2" marker-end="url(#arrowC)"/>
+  <text x="40" y="324" fill="#f2f1ea" font-size="13">When untrusted data reaches a sink, you choose what happens:</text>
+
+  <!-- Report outcome -->
+  <rect x="120" y="376" width="360" height="116" rx="12" fill="#14160f" stroke="#3f4139"/>
+  <circle cx="146" cy="406" r="5" fill="#e8b04b"/>
+  <text x="160" y="411" fill="#e8b04b" font-size="15" font-weight="700">Report</text>
+  <text x="142" y="440" fill="#f2f1ea" font-size="13">The action runs and the program</text>
+  <text x="142" y="460" fill="#f2f1ea" font-size="13">keeps going, but the detection is</text>
+  <text x="142" y="480" fill="#f2f1ea" font-size="13">recorded on your dashboard.</text>
+
+  <!-- Raise outcome -->
+  <rect x="500" y="376" width="360" height="116" rx="12" fill="#14160f" stroke="#4a2320"/>
+  <circle cx="526" cy="406" r="5" fill="#d64545"/>
+  <text x="540" y="411" fill="#d64545" font-size="15" font-weight="700">Report and Raise</text>
+  <text x="522" y="440" fill="#f2f1ea" font-size="13">The action is blocked before it runs.</text>
+  <text x="522" y="460" fill="#f2f1ea" font-size="13">The attack fails, the program stops</text>
+  <text x="522" y="480" fill="#f2f1ea" font-size="13">with an error, and it's still recorded.</text>
+</svg>

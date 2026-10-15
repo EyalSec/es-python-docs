@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>Side by side: in Report mode an event is recorded and the app keeps running; in Report and Raise mode a RuntimeError is thrown and the risky action is blocked.</title>
+  <rect width="960" height="460" fill="#111310"/>
+  <text x="40" y="52" fill="#f2f1ea" font-size="24" font-weight="700">Report mode vs Report and Raise mode</text>
+  <text x="40" y="80" fill="#8f9187" font-size="14">Same detection; you choose what happens next. Set it per machine.</text>
+
+  <!-- Report panel -->
+  <rect x="40" y="108" width="420" height="320" rx="12" fill="#14160f" stroke="#3f4139"/>
+  <circle cx="66" cy="142" r="5" fill="#e8b04b"/>
+  <text x="80" y="147" fill="#e8b04b" font-size="17" font-weight="700">Report</text>
+  <text x="62" y="174" fill="#8f9187" font-size="13">Visibility without changing behavior.</text>
+  <!-- terminal -->
+  <rect x="62" y="190" width="376" height="118" rx="8" fill="#111310" stroke="#2a2c27"/>
+  <g font-family="monospace" font-size="12.5">
+    <text x="78" y="214" fill="#8f9187">$ es-python app.py</text>
+    <text x="78" y="238" fill="#f2f1ea">serving on :8000 …</text>
+    <text x="78" y="262" fill="#8bbf6b">request handled ✓</text>
+    <text x="78" y="286" fill="#f2f1ea">(still running)</text>
+  </g>
+  <rect x="62" y="324" width="376" height="34" rx="8" fill="#29220f"/>
+  <text x="78" y="346" fill="#e8b04b" font-size="12.5">→ 1 detection recorded on your dashboard</text>
+  <text x="62" y="392" fill="#f2f1ea" font-size="13">The program keeps running. Nothing</text>
+  <text x="62" y="412" fill="#f2f1ea" font-size="13">is blocked. The safe way to start.</text>
+
+  <!-- Raise panel -->
+  <rect x="500" y="108" width="420" height="320" rx="12" fill="#14160f" stroke="#4a2320"/>
+  <circle cx="526" cy="142" r="5" fill="#d64545"/>
+  <text x="540" y="147" fill="#d64545" font-size="17" font-weight="700">Report and Raise</text>
+  <text x="522" y="174" fill="#8f9187" font-size="13">Block the attack the moment it happens.</text>
+  <rect x="522" y="190" width="376" height="118" rx="8" fill="#111310" stroke="#2a2c27"/>
+  <g font-family="monospace" font-size="12.5">
+    <text x="538" y="214" fill="#8f9187">$ es-python app.py</text>
+    <text x="538" y="238" fill="#f2f1ea">serving on :8000 …</text>
+    <text x="538" y="262" fill="#d64545">RuntimeError: EyalSec blocked</text>
+    <text x="538" y="282" fill="#d64545">untrusted data → os.system</text>
+  </g>
+  <rect x="522" y="324" width="376" height="34" rx="8" fill="#2a1715"/>
+  <text x="538" y="346" fill="#d64545" font-size="12.5">→ action refused · attack failed · recorded</text>
+  <text x="522" y="392" fill="#f2f1ea" font-size="13">The risky action never runs. Raise is</text>
+  <text x="522" y="412" fill="#f2f1ea" font-size="13">enabled per account (a mode-3 rule).</text>
+</svg>

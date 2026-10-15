@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Filters page: regular-expression patterns that hide noise or show only the events you care about.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b"/><stop offset="1" stop-color="#c9a15e"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)"/>
+  <text x="56" y="46" fill="#f2f1ea" font-size="18" font-weight="700">EyalSec</text>
+  <g font-size="14">
+    <text x="28" y="122" fill="#8f9187">Dashboard</text>
+    <text x="28" y="162" fill="#8f9187">Machines</text>
+    <text x="28" y="202" fill="#8f9187">Events</text>
+    <rect x="0" y="220" width="200" height="34" fill="#181a15"/><rect x="0" y="220" width="3" height="34" fill="#e8b04b"/>
+    <text x="28" y="242" fill="#f2f1ea" font-weight="600">Filters</text>
+    <text x="28" y="282" fill="#8f9187">Activity</text>
+    <text x="28" y="322" fill="#8f9187">Settings</text>
+  </g>
+  <text x="28" y="572" fill="#63655d" font-size="12">you@example.com</text>
+
+  <!-- header -->
+  <text x="232" y="52" fill="#f2f1ea" font-size="26" font-weight="700">Filters</text>
+  <text x="234" y="76" fill="#8f9187" font-size="13">Hide noise, or show only what you care about. Patterns are regular expressions.</text>
+
+  <!-- header row -->
+  <text x="234" y="116" fill="#63655d" font-size="11" letter-spacing="1">PATTERN</text>
+  <text x="520" y="116" fill="#63655d" font-size="11" letter-spacing="1">LABEL</text>
+  <text x="690" y="116" fill="#63655d" font-size="11" letter-spacing="1">MODE</text>
+  <text x="800" y="116" fill="#63655d" font-size="11" letter-spacing="1">ON</text>
+  <line x1="232" y1="126" x2="928" y2="126" stroke="#2a2c27"/>
+
+  <!-- rows -->
+  <g font-size="13">
+    <text x="234" y="156" fill="#f2f1ea" font-family="monospace">^healthcheck\.ping$</text>
+    <text x="520" y="156" fill="#8f9187">health pings</text>
+    <rect x="688" y="142" width="74" height="20" rx="10" fill="#2a1715"/><text x="725" y="156" fill="#d64545" font-size="11" text-anchor="middle">blacklist</text>
+    <rect x="796" y="144" width="34" height="18" rx="9" fill="#22301c"/><circle cx="822" cy="153" r="7" fill="#8bbf6b"/>
+    <text x="906" y="157" fill="#63655d" font-size="14">✕</text>
+    <line x1="232" y1="172" x2="928" y2="172" stroke="#191b14"/>
+
+    <text x="234" y="202" fill="#f2f1ea" font-family="monospace">os\.system|subprocess</text>
+    <text x="520" y="202" fill="#8f9187">shell sinks only</text>
+    <rect x="688" y="188" width="74" height="20" rx="10" fill="#29220f"/><text x="725" y="202" fill="#e8b04b" font-size="11" text-anchor="middle">whitelist</text>
+    <rect x="796" y="190" width="34" height="18" rx="9" fill="#22301c"/><circle cx="822" cy="199" r="7" fill="#8bbf6b"/>
+    <text x="906" y="203" fill="#63655d" font-size="14">✕</text>
+    <line x1="232" y1="218" x2="928" y2="218" stroke="#191b14"/>
+
+    <text x="234" y="248" fill="#f2f1ea" font-family="monospace">^socket:10\.0\.</text>
+    <text x="520" y="248" fill="#8f9187">internal traffic</text>
+    <rect x="688" y="234" width="74" height="20" rx="10" fill="#2a1715"/><text x="725" y="248" fill="#d64545" font-size="11" text-anchor="middle">blacklist</text>
+    <rect x="796" y="236" width="34" height="18" rx="9" fill="#20221b"/><circle cx="808" cy="245" r="7" fill="#8f9187"/>
+    <text x="906" y="249" fill="#63655d" font-size="14">✕</text>
+    <line x1="232" y1="264" x2="928" y2="264" stroke="#191b14"/>
+  </g>
+
+  <!-- add row -->
+  <rect x="232" y="284" width="270" height="32" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="246" y="305" fill="#8f9187" font-size="12">new pattern (regex)…</text>
+  <rect x="514" y="284" width="150" height="32" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="528" y="305" fill="#8f9187" font-size="12">label</text>
+  <rect x="676" y="284" width="96" height="32" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="690" y="305" fill="#8f9187" font-size="12">blacklist ▾</text>
+  <rect x="784" y="284" width="36" height="32" rx="6" fill="#e8b04b"/>
+  <text x="802" y="306" fill="#262010" font-size="16" font-weight="700" text-anchor="middle">+</text>
+
+  <!-- note about global config -->
+  <rect x="232" y="350" width="696" height="92" rx="10" fill="#181a15" stroke="#2a2c27"/>
+  <text x="252" y="380" fill="#f2f1ea" font-size="14" font-weight="600">Global taint &amp; rules</text>
+  <text x="252" y="406" fill="#8f9187" font-size="12.5">This page also sets account-wide taint sources and rules. Per-machine</text>
+  <text x="252" y="426" fill="#8f9187" font-size="12.5">overrides live in each machine's Configure panel.</text>
+</svg>

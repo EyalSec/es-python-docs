@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>A curl request carrying an X-API-Key header returning a JSON response.</title>
+  <defs>
+    <marker id="arrowApi" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#e8b04b"/></marker>
+  </defs>
+  <rect width="960" height="440" fill="#111310"/>
+  <text x="40" y="52" fill="#f2f1ea" font-size="24" font-weight="700">The API</text>
+  <text x="40" y="80" fill="#8f9187" font-size="14">Read your data and automate the dashboard with a single header: your API key.</text>
+
+  <!-- request panel -->
+  <rect x="40" y="112" width="430" height="280" rx="12" fill="#14160f" stroke="#3f4139"/>
+  <rect x="40" y="112" width="430" height="34" rx="12" fill="#181a15"/>
+  <circle cx="62" cy="129" r="5" fill="#d64545"/><circle cx="80" cy="129" r="5" fill="#e8b04b"/><circle cx="98" cy="129" r="5" fill="#8bbf6b"/>
+  <text x="248" y="134" fill="#8f9187" font-size="12" text-anchor="middle">your terminal</text>
+  <g font-family="monospace" font-size="12.5">
+    <text x="60" y="184" fill="#f2f1ea">curl -s https://eyalsec.com/api/\</text>
+    <text x="76" y="206" fill="#f2f1ea">get_all_machines/ \</text>
+    <text x="60" y="236" fill="#f2f1ea">  -H </text>
+    <text x="96" y="236" fill="#e8b04b">"X-API-Key: </text>
+    <text x="208" y="236" fill="#8bbf6b">es2_3f9a…b2"</text>
+  </g>
+  <text x="60" y="300" fill="#8f9187" font-size="12">Generate the key in Settings → API access.</text>
+  <text x="60" y="324" fill="#8f9187" font-size="12">It carries your full account access, so keep</text>
+  <text x="60" y="344" fill="#8f9187" font-size="12">it secret. No session or CSRF needed.</text>
+
+  <!-- arrow -->
+  <line x1="480" y1="252" x2="540" y2="252" stroke="#e8b04b" stroke-width="2.5" marker-end="url(#arrowApi)"/>
+
+  <!-- response panel -->
+  <rect x="548" y="112" width="372" height="280" rx="12" fill="#14160f" stroke="#3f4139"/>
+  <rect x="548" y="112" width="372" height="34" rx="12" fill="#181a15"/>
+  <text x="734" y="134" fill="#8f9187" font-size="12" text-anchor="middle">200 · application/json</text>
+  <g font-family="monospace" font-size="12">
+    <text x="568" y="178" fill="#8f9187">{</text>
+    <text x="584" y="200" fill="#e8b04b">"machines"</text><text x="664" y="200" fill="#8f9187">: [</text>
+    <text x="600" y="222" fill="#8f9187">[</text><text x="612" y="222" fill="#f2f1ea">"2026-06-05T…",</text>
+    <text x="616" y="244" fill="#f2f1ea">"web-prod-1",</text>
+    <text x="616" y="266" fill="#f2f1ea">"installed",</text>
+    <text x="616" y="288" fill="#f2f1ea">"3a91c…",</text>
+    <text x="616" y="310" fill="#f2f1ea">"ubuntu_24_04_x86_64",</text>
+    <text x="616" y="332" fill="#f2f1ea">…</text>
+    <text x="600" y="354" fill="#8f9187">]</text>
+    <text x="584" y="376" fill="#8f9187">]</text>
+  </g>
+</svg>

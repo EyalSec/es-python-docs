@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Settings page: your account details and recovery email.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b"/><stop offset="1" stop-color="#c9a15e"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)"/>
+  <text x="56" y="46" fill="#f2f1ea" font-size="18" font-weight="700">EyalSec</text>
+  <g font-size="14">
+    <text x="28" y="122" fill="#8f9187">Dashboard</text>
+    <text x="28" y="162" fill="#8f9187">Machines</text>
+    <text x="28" y="202" fill="#8f9187">Events</text>
+    <text x="28" y="242" fill="#8f9187">Filters</text>
+    <text x="28" y="282" fill="#8f9187">Activity</text>
+    <rect x="0" y="300" width="200" height="34" fill="#181a15"/><rect x="0" y="300" width="3" height="34" fill="#e8b04b"/>
+    <text x="28" y="322" fill="#f2f1ea" font-weight="600">Settings</text>
+  </g>
+  <text x="28" y="572" fill="#63655d" font-size="12">you@example.com</text>
+
+  <!-- header -->
+  <text x="232" y="56" fill="#f2f1ea" font-size="26" font-weight="700">Settings</text>
+
+  <!-- Account card -->
+  <rect x="232" y="84" width="340" height="200" rx="10" fill="#181a15" stroke="#2a2c27"/>
+  <text x="252" y="114" fill="#f2f1ea" font-size="15" font-weight="600">Account</text>
+  <text x="252" y="142" fill="#8f9187" font-size="12">Recovery email</text>
+  <rect x="252" y="150" width="300" height="32" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="266" y="171" fill="#f2f1ea" font-size="12.5">you@example.com</text>
+  <text x="252" y="208" fill="#8f9187" font-size="12">New password</text>
+  <rect x="252" y="216" width="300" height="32" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="266" y="237" fill="#63655d" font-size="12.5">••••••••••</text>
+  <rect x="452" y="256" width="100" height="20" rx="6" fill="#e8b04b"/>
+  <text x="502" y="270" fill="#262010" font-size="11" font-weight="700" text-anchor="middle">Save</text>
+
+  <!-- Two-factor card -->
+  <rect x="588" y="84" width="340" height="200" rx="10" fill="#181a15" stroke="#2a2c27"/>
+  <text x="608" y="114" fill="#f2f1ea" font-size="15" font-weight="600">Two-factor authentication</text>
+  <circle cx="612" cy="140" r="4" fill="#8bbf6b"/>
+  <text x="624" y="145" fill="#8bbf6b" font-size="12.5">Enabled</text>
+  <text x="608" y="170" fill="#8f9187" font-size="12">Backup codes remaining: 8</text>
+  <!-- mini QR -->
+  <rect x="608" y="186" width="64" height="64" rx="4" fill="#111310" stroke="#2a2c27"/>
+  <g fill="#8f9187">
+    <rect x="616" y="194" width="10" height="10"/><rect x="632" y="194" width="6" height="6"/><rect x="648" y="194" width="10" height="10"/>
+    <rect x="616" y="212" width="6" height="6"/><rect x="630" y="210" width="10" height="10"/><rect x="650" y="214" width="6" height="6"/>
+    <rect x="616" y="230" width="10" height="10"/><rect x="634" y="232" width="6" height="6"/><rect x="648" y="230" width="10" height="10"/>
+  </g>
+  <text x="688" y="210" fill="#8f9187" font-size="12">Scan in your</text>
+  <text x="688" y="228" fill="#8f9187" font-size="12">authenticator app</text>
+  <rect x="688" y="240" width="120" height="22" rx="6" fill="#2a1715" stroke="#4a2320"/>
+  <text x="748" y="255" fill="#d64545" font-size="11" text-anchor="middle">Disable 2FA</text>
+
+  <!-- API access card -->
+  <rect x="232" y="300" width="696" height="180" rx="10" fill="#181a15" stroke="#2a2c27"/>
+  <text x="252" y="330" fill="#f2f1ea" font-size="15" font-weight="600">API access</text>
+  <text x="252" y="356" fill="#8f9187" font-size="12">Your key (shown once on creation):</text>
+  <rect x="252" y="366" width="500" height="34" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="266" y="388" fill="#8bbf6b" font-size="12.5" font-family="monospace">es2_3f9a7c1d…  (created 2026-06-05 · expires never)</text>
+  <rect x="252" y="416" width="150" height="28" rx="6" fill="#e8b04b"/>
+  <text x="327" y="435" fill="#262010" font-size="12" font-weight="700" text-anchor="middle">Generate key</text>
+  <rect x="414" y="416" width="110" height="28" rx="6" fill="#14160f" stroke="#3f4139"/>
+  <text x="469" y="435" fill="#f2f1ea" font-size="12" text-anchor="middle">Regenerate</text>
+  <rect x="536" y="416" width="90" height="28" rx="6" fill="#2a1715" stroke="#4a2320"/>
+  <text x="581" y="435" fill="#d64545" font-size="12" text-anchor="middle">Revoke</text>
+  <text x="252" y="468" fill="#63655d" font-size="11.5">Use it as the X-API-Key header. See the API reference.</text>
+</svg>

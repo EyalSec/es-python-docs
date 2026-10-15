@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Configure window for one machine: which untrusted sources it tracks, on the Taint tab next to Rules.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b"/><stop offset="1" stop-color="#c9a15e"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- dimmed sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)" opacity=".5"/>
+  <text x="56" y="46" fill="#8f9187" font-size="18" font-weight="700">EyalSec</text>
+  <g font-size="14" fill="#63655d">
+    <text x="28" y="122">Dashboard</text><text x="28" y="162">Machines</text><text x="28" y="202">Events</text>
+    <text x="28" y="242">Filters</text><text x="28" y="282">Activity</text><text x="28" y="322">Settings</text>
+  </g>
+
+  <!-- dim overlay over whole canvas -->
+  <rect width="960" height="600" fill="#0d0f0a" opacity=".55"/>
+
+  <!-- modal -->
+  <rect x="248" y="70" width="660" height="470" rx="14" fill="#14160f" stroke="#3f4139"/>
+  <text x="276" y="108" fill="#f2f1ea" font-size="18" font-weight="700">Configure · db-box</text>
+  <text x="876" y="108" fill="#8f9187" font-size="18" text-anchor="end">✕</text>
+
+  <!-- tabs -->
+  <rect x="276" y="126" width="80" height="32" rx="8" fill="#181a15" stroke="#3f4139"/>
+  <text x="316" y="147" fill="#e8b04b" font-size="13" font-weight="600" text-anchor="middle">Taint</text>
+  <text x="392" y="147" fill="#8f9187" font-size="13">Rules</text>
+  <line x1="276" y1="170" x2="880" y2="170" stroke="#2a2c27"/>
+
+  <!-- Taint tab content -->
+  <text x="276" y="196" fill="#8f9187" font-size="12">Which untrusted sources should this machine track? "Unset" inherits the global setting.</text>
+
+  <g font-size="13">
+    <!-- helper: each source row -->
+    <text x="276" y="228" fill="#f2f1ea">socket</text>
+    <text x="708" y="228" fill="#63655d" font-size="11" text-anchor="end">network data</text>
+    <g><rect x="724" y="214" width="48" height="22" rx="6" fill="#22301c" stroke="#43663a"/><text x="748" y="229" fill="#8bbf6b" text-anchor="middle" font-size="12">on</text>
+       <rect x="776" y="214" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="800" y="229" fill="#8f9187" text-anchor="middle" font-size="12">off</text>
+       <rect x="828" y="214" width="56" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="856" y="229" fill="#8f9187" text-anchor="middle" font-size="12">unset</text></g>
+
+    <text x="276" y="264" fill="#f2f1ea">file</text>
+    <text x="708" y="264" fill="#63655d" font-size="11" text-anchor="end">data read from files</text>
+    <g><rect x="724" y="250" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="748" y="265" fill="#8f9187" text-anchor="middle" font-size="12">on</text>
+       <rect x="776" y="250" width="48" height="22" rx="6" fill="#2a1715" stroke="#4a2320"/><text x="800" y="265" fill="#d64545" text-anchor="middle" font-size="12">off</text>
+       <rect x="828" y="250" width="56" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="856" y="265" fill="#8f9187" text-anchor="middle" font-size="12">unset</text></g>
+
+    <text x="276" y="300" fill="#f2f1ea">stdin</text>
+    <text x="708" y="300" fill="#63655d" font-size="11" text-anchor="end">keyboard / piped input</text>
+    <g><rect x="724" y="286" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="748" y="301" fill="#8f9187" text-anchor="middle" font-size="12">on</text>
+       <rect x="776" y="286" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="800" y="301" fill="#8f9187" text-anchor="middle" font-size="12">off</text>
+       <rect x="828" y="286" width="56" height="22" rx="6" fill="#181a15" stroke="#3f4139"/><text x="856" y="301" fill="#f2f1ea" text-anchor="middle" font-size="12">unset</text></g>
+
+    <text x="276" y="336" fill="#f2f1ea">foreign</text>
+    <text x="708" y="336" fill="#63655d" font-size="11" text-anchor="end">code writable by others</text>
+    <g><rect x="724" y="322" width="48" height="22" rx="6" fill="#22301c" stroke="#43663a"/><text x="748" y="337" fill="#8bbf6b" text-anchor="middle" font-size="12">on</text>
+       <rect x="776" y="322" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="800" y="337" fill="#8f9187" text-anchor="middle" font-size="12">off</text>
+       <rect x="828" y="322" width="56" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="856" y="337" fill="#8f9187" text-anchor="middle" font-size="12">unset</text></g>
+
+    <text x="276" y="372" fill="#f2f1ea">env</text>
+    <text x="708" y="372" fill="#63655d" font-size="11" text-anchor="end">env vars + command line</text>
+    <g><rect x="724" y="358" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="748" y="373" fill="#8f9187" text-anchor="middle" font-size="12">on</text>
+       <rect x="776" y="358" width="48" height="22" rx="6" fill="#14160f" stroke="#2a2c27"/><text x="800" y="373" fill="#8f9187" text-anchor="middle" font-size="12">off</text>
+       <rect x="828" y="358" width="56" height="22" rx="6" fill="#181a15" stroke="#3f4139"/><text x="856" y="373" fill="#f2f1ea" text-anchor="middle" font-size="12">unset</text></g>
+  </g>
+
+  <line x1="276" y1="396" x2="880" y2="396" stroke="#2a2c27"/>
+
+  <!-- Rules preview strip -->
+  <text x="276" y="422" fill="#f2f1ea" font-size="13" font-weight="600">Rules</text>
+  <rect x="276" y="432" width="608" height="40" rx="8" fill="#181a15" stroke="#2a2c27"/>
+  <rect x="288" y="442" width="62" height="20" rx="10" fill="#2a2410"/><text x="319" y="456" fill="#e8b04b" font-size="11" text-anchor="middle">3 · Raise</text>
+  <text x="362" y="456" fill="#f2f1ea" font-size="12" font-family="monospace">os\.system</text>
+  <text x="640" y="456" fill="#8f9187" font-size="11">whitelist · source: any · on</text>
+  <rect x="844" y="440" width="28" height="24" rx="6" fill="#14160f" stroke="#3f4139"/><text x="858" y="457" fill="#8f9187" font-size="14" text-anchor="middle">✎</text>
+
+  <text x="276" y="500" fill="#63655d" font-size="11.5">Taint changes take effect the next time the program starts. Raise must be enabled per account.</text>
+  <rect x="784" y="496" width="100" height="28" rx="8" fill="#e8b04b"/>
+  <text x="834" y="515" fill="#262010" font-size="12" font-weight="700" text-anchor="middle">Done</text>
+</svg>

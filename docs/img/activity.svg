@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Activity log page: everything that happened on your account, kept for 30 days, filterable by action and outcome.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b"/><stop offset="1" stop-color="#c9a15e"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)"/>
+  <text x="56" y="46" fill="#f2f1ea" font-size="18" font-weight="700">EyalSec</text>
+  <g font-size="14">
+    <text x="28" y="122" fill="#8f9187">Dashboard</text>
+    <text x="28" y="162" fill="#8f9187">Machines</text>
+    <text x="28" y="202" fill="#8f9187">Events</text>
+    <text x="28" y="242" fill="#8f9187">Filters</text>
+    <rect x="0" y="260" width="200" height="34" fill="#181a15"/><rect x="0" y="260" width="3" height="34" fill="#e8b04b"/>
+    <text x="28" y="282" fill="#f2f1ea" font-weight="600">Activity</text>
+    <text x="28" y="322" fill="#8f9187">Settings</text>
+  </g>
+  <text x="28" y="572" fill="#63655d" font-size="12">you@example.com</text>
+
+  <!-- header -->
+  <text x="232" y="52" fill="#f2f1ea" font-size="26" font-weight="700">Activity log</text>
+  <text x="234" y="76" fill="#8f9187" font-size="13">Everything that happened on your account. Kept for 30 days.</text>
+
+  <!-- filters -->
+  <rect x="232" y="92" width="150" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="246" y="112" fill="#8f9187" font-size="12">action: all ▾</text>
+  <rect x="392" y="92" width="150" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="406" y="112" fill="#8f9187" font-size="12">outcome: all ▾</text>
+
+  <!-- header row -->
+  <text x="234" y="156" fill="#63655d" font-size="11" letter-spacing="1">TIME</text>
+  <text x="356" y="156" fill="#63655d" font-size="11" letter-spacing="1">ACTION</text>
+  <text x="540" y="156" fill="#63655d" font-size="11" letter-spacing="1">TARGET</text>
+  <text x="700" y="156" fill="#63655d" font-size="11" letter-spacing="1">AUTH</text>
+  <text x="820" y="156" fill="#63655d" font-size="11" letter-spacing="1">OUTCOME</text>
+  <line x1="232" y1="166" x2="928" y2="166" stroke="#2a2c27"/>
+
+  <g font-size="12.5">
+    <!-- rows -->
+    <text x="234" y="194" fill="#8f9187">14:03</text><text x="356" y="194" fill="#f2f1ea" font-family="monospace">machine.create</text><text x="540" y="194" fill="#8f9187">api-staging</text><text x="700" y="194" fill="#8f9187">session</text><text x="820" y="194" fill="#8bbf6b">success</text>
+    <line x1="232" y1="208" x2="928" y2="208" stroke="#191b14"/>
+    <text x="234" y="234" fill="#8f9187">13:51</text><text x="356" y="234" fill="#f2f1ea" font-family="monospace">apikey.generate</text><text x="540" y="234" fill="#8f9187">-</text><text x="700" y="234" fill="#8f9187">session</text><text x="820" y="234" fill="#8bbf6b">success</text>
+    <line x1="232" y1="248" x2="928" y2="248" stroke="#191b14"/>
+    <text x="234" y="274" fill="#8f9187">13:40</text><text x="356" y="274" fill="#f2f1ea" font-family="monospace">api.request</text><text x="540" y="274" fill="#8f9187">/api/get_all_machines/</text><text x="700" y="274" fill="#e8b04b">apikey</text><text x="820" y="274" fill="#8bbf6b">success</text>
+    <line x1="232" y1="288" x2="928" y2="288" stroke="#191b14"/>
+    <text x="234" y="314" fill="#8f9187">11:22</text><text x="356" y="314" fill="#f2f1ea" font-family="monospace">auth.login_failure</text><text x="540" y="314" fill="#8f9187">-</text><text x="700" y="314" fill="#8f9187">session</text><text x="820" y="314" fill="#d64545">failure</text>
+    <line x1="232" y1="328" x2="928" y2="328" stroke="#191b14"/>
+    <text x="234" y="354" fill="#8f9187">11:21</text><text x="356" y="354" fill="#f2f1ea" font-family="monospace">auth.login</text><text x="540" y="354" fill="#8f9187">-</text><text x="700" y="354" fill="#8f9187">session</text><text x="820" y="354" fill="#8bbf6b">success</text>
+    <line x1="232" y1="368" x2="928" y2="368" stroke="#191b14"/>
+    <text x="234" y="394" fill="#8f9187">10:05</text><text x="356" y="394" fill="#f2f1ea" font-family="monospace">account.2fa_enable</text><text x="540" y="394" fill="#8f9187">-</text><text x="700" y="394" fill="#8f9187">session</text><text x="820" y="394" fill="#8bbf6b">success</text>
+  </g>
+
+  <rect x="232" y="430" width="120" height="30" rx="6" fill="#14160f" stroke="#3f4139"/>
+  <text x="292" y="450" fill="#f2f1ea" font-size="12" text-anchor="middle">Load more</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Events page: a filterable table of detections, with one row expanded to show where, repr, origin, and trace.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b04b"/><stop offset="1" stop-color="#c9a15e"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- sidebar -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)"/>
+  <text x="56" y="46" fill="#f2f1ea" font-size="18" font-weight="700">EyalSec</text>
+  <g font-size="14">
+    <text x="28" y="122" fill="#8f9187">Dashboard</text>
+    <text x="28" y="162" fill="#8f9187">Machines</text>
+    <rect x="0" y="180" width="200" height="34" fill="#181a15"/><rect x="0" y="180" width="3" height="34" fill="#e8b04b"/>
+    <text x="28" y="202" fill="#f2f1ea" font-weight="600">Events</text>
+    <text x="28" y="242" fill="#8f9187">Filters</text>
+    <text x="28" y="282" fill="#8f9187">Activity</text>
+    <text x="28" y="322" fill="#8f9187">Settings</text>
+  </g>
+  <text x="28" y="572" fill="#63655d" font-size="12">you@example.com</text>
+
+  <!-- header -->
+  <text x="232" y="52" fill="#f2f1ea" font-size="26" font-weight="700">Events</text>
+
+  <!-- filter toolbar -->
+  <rect x="232" y="68" width="180" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="246" y="88" fill="#8f9187" font-size="12">filter repr (regex)…</text>
+  <rect x="420" y="68" width="120" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="434" y="88" fill="#8f9187" font-size="12">machine ▾</text>
+  <rect x="548" y="68" width="44" height="30" rx="6" fill="#181a15" stroke="#3f4139"/>
+  <text x="570" y="88" fill="#f2f1ea" font-size="12" text-anchor="middle">24h</text>
+  <rect x="596" y="68" width="40" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="616" y="88" fill="#8f9187" font-size="12" text-anchor="middle">7d</text>
+  <rect x="848" y="68" width="80" height="30" rx="6" fill="#14160f" stroke="#2a2c27"/>
+  <text x="888" y="88" fill="#8f9187" font-size="12" text-anchor="middle">Reset</text>
+
+  <!-- table header -->
+  <text x="234" y="128" fill="#63655d" font-size="11" letter-spacing="1">TIME</text>
+  <text x="360" y="128" fill="#63655d" font-size="11" letter-spacing="1">WHERE</text>
+  <text x="540" y="128" fill="#63655d" font-size="11" letter-spacing="1">SEVERITY</text>
+  <text x="640" y="128" fill="#63655d" font-size="11" letter-spacing="1">MACHINE</text>
+  <text x="838" y="128" fill="#63655d" font-size="11" letter-spacing="1">COUNT</text>
+  <line x1="232" y1="138" x2="928" y2="138" stroke="#2a2c27"/>
+
+  <!-- collapsed row -->
+  <text x="234" y="166" fill="#8f9187" font-size="12">14:02:51</text>
+  <text x="360" y="166" fill="#f2f1ea" font-size="13" font-family="monospace">subprocess.Popen</text>
+  <text x="540" y="166" fill="#e8b04b" font-size="11" font-weight="600" letter-spacing="1">HIGH</text>
+  <text x="640" y="166" fill="#8f9187" font-size="13">web-prod-1</text>
+  <text x="858" y="166" fill="#f2f1ea" font-size="13" text-anchor="middle">7</text>
+  <line x1="232" y1="182" x2="928" y2="182" stroke="#191b14"/>
+
+  <!-- expanded row (highlighted) -->
+  <rect x="232" y="182" width="696" height="2" fill="#e8b04b" opacity=".5"/>
+  <text x="234" y="210" fill="#8f9187" font-size="12">14:01:09</text>
+  <text x="360" y="210" fill="#e8b04b" font-size="13" font-family="monospace">os.system</text>
+  <text x="540" y="210" fill="#d64545" font-size="11" font-weight="600" letter-spacing="1">CRITICAL</text>
+  <text x="640" y="210" fill="#8f9187" font-size="13">web-prod-1</text>
+  <text x="858" y="210" fill="#f2f1ea" font-size="13" text-anchor="middle">23</text>
+
+  <!-- detail panel -->
+  <rect x="232" y="224" width="696" height="316" rx="10" fill="#14160f" stroke="#3f4139"/>
+  <g font-size="12.5">
+    <text x="252" y="252" fill="#63655d">where</text>
+    <text x="360" y="252" fill="#f2f1ea" font-family="monospace">os.system  →  untrusted data reached a shell command</text>
+    <text x="252" y="282" fill="#63655d">repr</text>
+    <text x="360" y="282" fill="#f2f1ea" font-family="monospace">"ping -c1 " + host  ·  host = "8.8.8.8; rm -rf ~"</text>
+    <text x="252" y="312" fill="#63655d">origin</text>
+    <text x="360" y="312" fill="#f2f1ea" font-family="monospace">socket 203.0.113.9:54122  (recv, 64 bytes)</text>
+    <text x="252" y="342" fill="#63655d">trace</text>
+  </g>
+  <rect x="360" y="354" width="548" height="120" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <g font-size="11.5" font-family="monospace" fill="#8f9187">
+    <text x="374" y="376">handle_request()        app/server.py:88</text>
+    <text x="374" y="396">  run_diagnostic(host)  app/diag.py:22</text>
+    <text x="374" y="416">    os.system(cmd)      app/diag.py:31  ◄ sink</text>
+  </g>
+  <rect x="374" y="486" width="150" height="30" rx="6" fill="#2a1715" stroke="#4a2320"/>
+  <text x="449" y="506" fill="#d64545" font-size="12" text-anchor="middle">Block this event</text>
+</svg>

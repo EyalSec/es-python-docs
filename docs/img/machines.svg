@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" role="img"><title>The Machines page: each machine shows a status pill, an OS chip, a build badge, and an install panel with the one-line install command.</title>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b04b"/>
+      <stop offset="1" stop-color="#c9a15e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- canvas -->
+  <rect width="960" height="600" fill="#111310"/>
+
+  <!-- ============ sidebar ============ -->
+  <rect x="0" y="0" width="200" height="600" fill="#14160f"/>
+  <line x1="200" y1="0" x2="200" y2="600" stroke="#2a2c27"/>
+  <!-- logo -->
+  <path d="M28 26 l16 6 v12 c0 10 -8 16 -16 20 c-8 -4 -16 -10 -16 -20 v-12 z" fill="url(#shield)"/>
+  <text x="56" y="46" fill="#f2f1ea" font-size="18" font-weight="700">EyalSec</text>
+  <!-- nav -->
+  <g font-size="14">
+    <text x="28" y="116" fill="#8f9187">Dashboard</text>
+    <!-- active -->
+    <rect x="0" y="136" width="200" height="34" fill="#181a15"/>
+    <rect x="0" y="136" width="3" height="34" fill="#e8b04b"/>
+    <text x="28" y="158" fill="#f2f1ea" font-weight="600">Machines</text>
+    <text x="28" y="200" fill="#8f9187">Events</text>
+    <text x="28" y="240" fill="#8f9187">Filters</text>
+    <text x="28" y="280" fill="#8f9187">Activity</text>
+    <text x="28" y="320" fill="#8f9187">Settings</text>
+  </g>
+  <text x="28" y="572" fill="#63655d" font-size="12">you@example.com</text>
+
+  <!-- ============ main ============ -->
+  <text x="232" y="56" fill="#f2f1ea" font-size="26" font-weight="700">Machines</text>
+  <text x="234" y="80" fill="#8f9187" font-size="13">Hosts running es-python. 2 of 10 used.</text>
+  <!-- add machine button -->
+  <rect x="792" y="36" width="136" height="34" rx="8" fill="#e8b04b"/>
+  <text x="860" y="58" fill="#262010" font-size="13" font-weight="700" text-anchor="middle">+ Add machine</text>
+
+  <!-- table header -->
+  <text x="234" y="120" fill="#63655d" font-size="11" letter-spacing="1">NAME</text>
+  <text x="420" y="120" fill="#63655d" font-size="11" letter-spacing="1">OS</text>
+  <text x="590" y="120" fill="#63655d" font-size="11" letter-spacing="1">STATUS</text>
+  <text x="720" y="120" fill="#63655d" font-size="11" letter-spacing="1">BUILD</text>
+  <line x1="232" y1="130" x2="928" y2="130" stroke="#2a2c27"/>
+
+  <!-- row 1: installed, up to date -->
+  <g>
+    <text x="234" y="160" fill="#f2f1ea" font-size="14" font-weight="600">web-prod-1</text>
+    <text x="420" y="160" fill="#8f9187" font-size="13">Ubuntu 24.04 · x86_64</text>
+    <circle cx="592" cy="156" r="4" fill="#8bbf6b"/>
+    <text x="604" y="160" fill="#8bbf6b" font-size="13">installed</text>
+    <text x="720" y="160" fill="#8f9187" font-size="12">up to date</text>
+    <text x="906" y="161" fill="#8f9187" font-size="18">⋮</text>
+  </g>
+  <line x1="232" y1="178" x2="928" y2="178" stroke="#191b14"/>
+
+  <!-- row 2: pending -->
+  <g>
+    <text x="234" y="208" fill="#f2f1ea" font-size="14" font-weight="600">api-staging</text>
+    <text x="420" y="208" fill="#8f9187" font-size="13">Debian 12 · aarch64</text>
+    <circle cx="592" cy="204" r="4" fill="#e8b04b"/>
+    <text x="604" y="208" fill="#e8b04b" font-size="13">pending</text>
+    <text x="720" y="208" fill="#63655d" font-size="12">-</text>
+    <text x="906" y="209" fill="#8f9187" font-size="18">⋮</text>
+  </g>
+  <line x1="232" y1="226" x2="928" y2="226" stroke="#191b14"/>
+
+  <!-- row 3: installed, update available + open kebab menu -->
+  <g>
+    <text x="234" y="256" fill="#f2f1ea" font-size="14" font-weight="600">db-box</text>
+    <text x="420" y="256" fill="#8f9187" font-size="13">Ubuntu 22.04 · x86_64</text>
+    <circle cx="592" cy="252" r="4" fill="#8bbf6b"/>
+    <text x="604" y="256" fill="#8bbf6b" font-size="13">installed</text>
+    <rect x="718" y="244" width="120" height="18" rx="9" fill="#2a2410" stroke="#574413"/>
+    <text x="724" y="257" fill="#e8b04b" font-size="11">update available</text>
+    <text x="906" y="257" fill="#f2f1ea" font-size="18">⋮</text>
+  </g>
+
+  <!-- kebab popover for row 3 -->
+  <rect x="828" y="268" width="120" height="116" rx="8" fill="#14160f" stroke="#3f4139"/>
+  <text x="844" y="292" fill="#f2f1ea" font-size="13">Rename</text>
+  <text x="844" y="318" fill="#f2f1ea" font-size="13">Configure</text>
+  <text x="844" y="344" fill="#f2f1ea" font-size="13">Reinstall</text>
+  <line x1="836" y1="356" x2="940" y2="356" stroke="#2a2c27"/>
+  <text x="844" y="376" fill="#d64545" font-size="13">Delete</text>
+
+  <!-- install command panel -->
+  <rect x="232" y="410" width="696" height="150" rx="10" fill="#181a15" stroke="#2a2c27"/>
+  <text x="252" y="440" fill="#f2f1ea" font-size="15" font-weight="600">Install on api-staging</text>
+  <text x="252" y="462" fill="#8f9187" font-size="12">Run this once on the machine. The one-time token expires in 10 minutes.</text>
+  <rect x="252" y="478" width="656" height="40" rx="6" fill="#111310" stroke="#2a2c27"/>
+  <text x="266" y="503" fill="#8bbf6b" font-size="12.5" font-family="monospace">curl -sSL -d "secret=3f9a…b2" https://eyalsec.com/install.sh | bash</text>
+  <rect x="824" y="530" width="84" height="22" rx="6" fill="#e8b04b"/>
+  <text x="866" y="545" fill="#262010" font-size="12" font-weight="700" text-anchor="middle">Copy</text>
+</svg>
