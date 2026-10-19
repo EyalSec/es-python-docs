@@ -55,7 +55,7 @@ The action dropdown shows only one kind of action. It offers:
 
 Some recorded actions have no entry in this list, so you only see them with **All actions**. They include generating an install or uninstall command (*Attested authorized use; generated install token*, *Generated uninstall command*), which is also how a reinstall is recorded; turning email sign-in codes on or off; requesting and confirming a recovery email change; changing your session timeout or time zone; setting the [unique event](../40-detection/60-unique-event.md) definition; and verifying your email.
 
-**Machine reinstalled** currently matches nothing, because a reinstall is recorded as generating an install command. **Email change** matches removing your recovery email; requesting and confirming a new one are recorded separately.
+A reinstall is recorded as generating an install command rather than under **Machine reinstalled**, so find reinstalls under **All actions**. **Email change** matches removing your recovery email; requesting and confirming a new one are recorded separately.
 
 ### Outcome filter {#outcome-filter}
 

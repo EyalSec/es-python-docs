@@ -67,6 +67,14 @@ Both work by setting a condition in [Advanced search](40-advanced-search.md#cond
 
 When the machine also sends its environment, each command line has an **Environment (N variables)** section underneath. Click it to expand the program's environment variables. Values that look like secrets are shown as `[masked]`. See [Sent with each event](../40-detection/30-event-context.md#environment).
 
+## Web request {#web-request}
+
+The **Web request** block (es-python) shows the web request the event happened in: the client address, the method, the path with its query string, and the host, with how many of the event's occurrences came from it. When the connection came from a proxy, the proxy's address is shown after **via**. One event collects every request that reached it, so the heading can read **Web requests (3 clients or paths)**.
+
+It appears only for events reported while a web request was being served, with **Request on each event** on (see [Web protection](../40-detection/70-web-protection.md#request-context)). Query values whose names look like secrets are shown as `[masked]`.
+
+**Block this client** adds the address to your account's blocked clients. Your applications refuse it once **Blocked clients** is switched on; see [Blocked clients](../40-detection/70-web-protection.md#blocked-clients).
+
 ## Code where the data came in, and where it was used {#source-code}
 
 The **Code where the data came in** block (es-python, technical term `source code`) is a short listing of your program's own source around the line where the untrusted data first entered, and **Code where it was used** (`sink code`) is the same around the line that used it. Each names the file and line above the listing, and the line itself is highlighted.

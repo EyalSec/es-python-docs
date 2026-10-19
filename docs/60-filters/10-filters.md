@@ -6,16 +6,21 @@ The Filters page holds the standing settings for es-python: the taint sources an
 
 Open it from **Filters** in the sidebar.
 
-The page opens with a one-line description. When es-python cannot act on part of what the page offers, a highlighted note under it says so (see [Product notes](#product-notes)). Below that are these sections:
+The page opens with a one-line description. Below that are these sections:
 
 | Section | What it holds | Applies to |
 |---------|---------------|------------|
 | [Sources & rules](#global) | account-wide taint sources, event context and rules | your whole account |
 | [Unique event](../40-detection/60-unique-event.md) | the fields that decide what counts as a new event | your whole account |
+| [Web protection](#web-protection) | the request checks es-python runs in your web applications | every machine, unless a machine overrides it |
 
 ## Unique event {#unique-event}
 
 **Unique event** decides when a new detection opens a new row in the events list and when it only adds to an existing row's count. It has its own page: see [Unique event](../40-detection/60-unique-event.md).
+
+## Web protection {#web-protection}
+
+**Web protection** (es-python) holds the request checks es-python runs in your web applications: how a client is identified, the rate limit, your blocked clients and auto-block, and the response checks. Settings here apply to every machine; a machine's Configure window can override them. See [Web protection](../40-detection/70-web-protection.md).
 
 ## Sources & rules for every machine {#global}
 
@@ -34,11 +39,3 @@ It has the same parts as the Configure window:
 A machine's own taint setting overrides the global one; its own rules add to the global ones. See [Machine settings and account settings](../40-detection/10-configure.md#scope).
 
 The first time this section loads, your global rules start with two **Don't send** rules. See [The rules every account starts with](../40-detection/40-rules.md#default-rules).
-
-## Product notes {#product-notes}
-
-When es-python cannot act on everything the page offers, the note under the page description says what applies.
-
-| Product | What the note says, in short |
-|---------|------------------------------|
-| es-python | the argv, weak_random, hardcoded and identity controls do not change what it reports |

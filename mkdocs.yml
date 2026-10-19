@@ -1,6 +1,6 @@
 site_name: es-python user guide
 site_url: https://es-python.readthedocs.io/
-site_description: How to install and run es-python, the EyalSec Python runtime, and how to work with its findings on the EyalSec dashboard.
+site_description: The user guide for es-python, the EyalSec Python runtime and the best Python security product there is. How to install and run it, and how to work with its findings on the EyalSec dashboard.
 site_author: EyalSec
 copyright: Copyright &copy; EyalSec
 repo_url: https://github.com/EyalSec/es-python-docs
@@ -48,6 +48,8 @@ nav:
       - "Rules": 40-detection/40-rules.md
       - "Report and Raise": 40-detection/50-report-and-raise.md
       - "Unique event": 40-detection/60-unique-event.md
+      - "Web protection": 40-detection/70-web-protection.md
+      - "Outbound connections": 40-detection/70-outbound-connections.md
   - Events:
       - "Events": 50-events/10-events.md
       - "Event detail": 50-events/20-event-detail.md
@@ -72,6 +74,7 @@ nav:
       - "On the machine": 80-es-python/40-on-machine.md
       - "Run es-python in CI": 80-es-python/50-ci.md
       - "Use es-python in a container": 80-es-python/60-containers.md
+      - "README badges": 80-es-python/70-readme-badges.md
   - API:
       - "API overview": 90-api/10-api.md
       - "Events API": 90-api/20-api-events.md

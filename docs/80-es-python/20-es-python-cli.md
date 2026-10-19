@@ -69,7 +69,7 @@ These do not change what is detected. You rarely need them.
 
 ### Fuzzing flags {#fuzz}
 
-es-python also accepts `--fuzz`, `--fuzz-socket`, `--fuzz-files`, `--fuzz-stdin`, `--fuzz-foreign`, `--fuzz-everything` and `--rf`. These are experimental, not needed for normal use, and not covered by this guide. You can safely ignore them.
+es-python also accepts `--fuzz`, `--fuzz-socket`, `--fuzz-files`, `--fuzz-stdin`, `--fuzz-foreign`, `--fuzz-everything` and `--rf`. These are for advanced testing, are not needed for normal use, and are outside this guide. You can safely ignore them.
 
 ## Environment variables {#env-vars}
 

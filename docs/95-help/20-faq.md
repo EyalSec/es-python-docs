@@ -76,7 +76,7 @@ Report records each event and lets the program keep running; Report and Raise al
 
 ### Will Report and Raise break my app? {#raise-break}
 
-Only at the moment untrusted data actually reaches a risky operation. Normal traffic is unaffected; when it steps in, it raises an ordinary Python `RuntimeError`, which your code can catch like any other. Many teams start with [Report](../40-detection/50-report-and-raise.md#report) and switch on Raise once they trust what is detected; see [Report and Raise](../40-detection/50-report-and-raise.md).
+Only at the moment untrusted data actually reaches a risky operation. Normal traffic is unaffected; when it steps in, it raises an ordinary Python `RuntimeError`, which your code can catch like any other. A common path is to start with [Report](../40-detection/50-report-and-raise.md#report) and switch on Raise once you have reviewed what it detects; see [Report and Raise](../40-detection/50-report-and-raise.md).
 
 ### Why can't I create a Raise rule? {#raise-rule}
 

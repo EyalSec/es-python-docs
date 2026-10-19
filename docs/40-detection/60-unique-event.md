@@ -70,7 +70,7 @@ Without it, a row keeps the origin of its most recent detection only.
 
 The button appears only when the scope has a setting of its own.
 
-## What it cannot change {#caveats}
+## Events already stored {#caveats}
 
 The setting applies to detections recorded from the moment you change it. It does not regroup events that are already stored, in either direction.
 

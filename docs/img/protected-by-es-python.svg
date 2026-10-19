@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="182" height="20" viewBox="0 0 182 20" role="img" aria-label="protected by es-python">
+<title>Protected by es-python (EyalSec)</title>
+<clipPath id="r"><rect width="182" height="20" rx="3"/></clipPath>
+<g clip-path="url(#r)">
+<rect width="109" height="20" fill="#111310"/>
+<rect x="109" width="73" height="20" fill="#e8b04b"/>
+</g>
+<g fill="#e8b04b" transform="translate(6 4) scale(0.04478) translate(-150 -144)">
+<rect x="150" y="300" width="54" height="112" rx="9"/>
+<rect x="229" y="222" width="54" height="190" rx="9"/>
+<rect x="308" y="144" width="54" height="268" rx="9"/>
+</g>
+<g font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11">
+<text x="23" y="14" fill="#f2f1ea" textLength="79" lengthAdjust="spacingAndGlyphs">protected by</text>
+<text x="116" y="14" fill="#111310" font-weight="600" textLength="59" lengthAdjust="spacingAndGlyphs">es-python</text>
+</g>
+</svg>

@@ -80,15 +80,23 @@ These are still reported on the events page.
 
 ### Block privilege escalation (es-python) {#block-privesc}
 
-Stops a file that another user on the machine can change from running as code inside your program, and stops data read from such a file from reaching a command, code, a template or a deserializer. Whoever can edit that file can otherwise run code with your program's permissions. Every rule is limited to source **foreign** (files other users can change), except the last, which is limited to **shadow-import**.
+Stops a file that another user on the machine can change from running as your program, and stops data read from such a file from deciding what your program runs or which of your files it changes. Whoever can edit that file could otherwise run code with your program's permissions. Every rule is limited to source **foreign** (files other users can change), except the last, which is limited to **shadow-import**.
 
-- **Raise** commands: `os system`, `subprocess exec`, `subprocess shell`, `os execv`, `os spawn`, `shell injection`, `command injection`, `argument injection`, `env injection` and `path hijack`. See [command injection](https://eyalsec.com/vulnerabilities/command-injection).
-- **Raise** code: `import`, running the main script (`run script`, `run pyc`), `compile`, `eval`, `exec`, `__import__`, `interactive console`, `xmlrpc dotted names` and native libraries (`ctypes dlopen` and the rest). See [untrusted code loading](https://eyalsec.com/vulnerabilities/untrusted-code-loading).
+Applying this template also turns on **Files other users can change** ([foreign](../40-detection/20-taint-sources.md#foreign)) in the same scope, because these rules match nothing without it. The apply result says when it did. Running programs pick it up the next time they start.
+
+- **Raise** code loaded from such a file: `import` (Python modules, cached bytecode and native extension modules), running the main script (`run script`, `run pyc`), `compile`, `eval`, `exec`, `__import__`, `interactive console`, `xmlrpc dotted names` and native libraries (`ctypes dlopen` and the rest). See [untrusted code loading](https://eyalsec.com/vulnerabilities/untrusted-code-loading).
+- **Raise** programs and libraries such a file is: starting it with `subprocess`, `os.system`, `os.exec*` or `os.posix_spawn*`, or loading it with `ctypes`, reported as `subprocess exec (foreign code)`, `os system (foreign code)` and so on. The file that is about to run is judged, even when the command holds no data from anywhere.
+- **Raise** commands built from data in such a file: `os system`, `subprocess exec`, `subprocess shell`, `os execv`, `os spawn`, `shell injection`, `command injection`, `argument injection`, `env injection` and `path hijack`. See [command injection](https://eyalsec.com/vulnerabilities/command-injection).
 - **Raise** deserialization: `pickle loads`, `marshal loads`, `yaml unsafe load`, `unsafe deserialization` and `object hook`.
 - **Raise** server-side templates: `ssti jinja2`, `ssti mako`, `ssti django`, `ssti tornado`.
-- **Raise**, source **shadow-import**, the same code rules: a standard library module replaced by a file of the same name somewhere else.
+- **Raise** file takeovers: a path from such a file reaching `os rename`, `os replace`, `os chmod`, `os chown`, `os link` or `os symlink`, plus `path traversal`, `zip slip`, `tar slip` and `null byte injection`.
+- **Raise**, source **shadow-import**, the same code rules: a standard library module replaced by a file of the same name somewhere else. It is stopped before the module runs.
+
+A blocked load is blocked every time, not only the first time in a process, so catching the error and trying again does not get the code to run.
 
 Nothing is left out here, because no correct program runs code, or a command, that another user can rewrite. If your team shares a tools directory on purpose, list it in `ES2_FOREIGN_CODE_ALLOW` (see [foreign](../40-detection/20-taint-sources.md#foreign)) instead of switching the rules off.
+
+**What it does not cover.** Data that reaches your program over the network, including from another user on the same machine connecting to a local port or socket, is source **socket**: use [Block network code execution](#block-network-rce) for that. A program started by a shell command line built with quoting or variables, a script passed to an interpreter (`bash /shared/x.sh`), a library found by name through the system search path, and a plain write to a file path chosen in such a file are reported where they apply but not stopped by this template.
 
 ### Block network code execution (es-python) {#block-network-rce}
 
@@ -110,6 +118,7 @@ Everything [Block network code execution](#block-network-rce) blocks, plus the o
 - **Raise** `^(xxe|billion laughs)$`: an XML document with an external entity or an entity-expansion bomb. Ordinary XML is not blocked.
 - **Raise** `^(path traversal|zip slip|tar slip|null byte injection)$`: a [file path](https://eyalsec.com/vulnerabilities/path-traversal) that leaves the directory it should stay in, an archive member written outside its directory, or a NUL byte in a path.
 - **Raise** `^(ssrf|jwt none alg)$`: the server made to [connect to an internal address](https://eyalsec.com/vulnerabilities/ssrf) the request chose, and a token signed with `alg: none` accepted.
+- **Raise** `^ldap injection$`: an LDAP search filter holding request data that was not escaped.
 
 It does not block noisy, low-impact events such as regular expressions, file writes, plain XML parsing or DNS lookups.
 
@@ -121,10 +130,12 @@ What it blocks for databases:
 | Neo4j | neo4j (Cypher) | Yes |
 | MongoDB | pymongo | Yes |
 | Redis | redis-py (Lua scripts) | Yes |
-| SQL | sqlite3, psycopg2, mysqlclient, Django `raw()` | No, reported only |
-| LDAP | ldap3 | No, reported only |
+| SQL | sqlite3, psycopg2, mysqlclient, mariadb, oracledb, Django `raw()` and `extra()` | Yes |
+| LDAP | ldap3 | Yes, unless the value was escaped |
 
-Why some are only reported: a value your code already checked, such as a sort column picked from a fixed list, can still look like attacker data. Blocking there would break correct code. None of the blocked ones fires on a parameterized query.
+A parameterized query is never blocked: the request data travels as a parameter, not as part of the statement. A value your code checked itself and then wrote into the statement text, such as a sort column picked from a fixed list, is still request data in the text, so that query is blocked too. Pass such values as parameters where the database allows it, or switch off the rule for that driver after applying.
+
+An LDAP filter has no parameters, so escaping is the correct form: a value passed through `escape_filter_chars` (ldap3 or python-ldap) or `ldap.filter.filter_format` is never blocked. Request data written into the filter without escaping is blocked, even when it holds no special characters. A machine installed before 15 October 2026 still reports escaped values too, so [reinstall it](../95-help/20-faq.md#update) before applying this template. Such a machine shows **newer build available**.
 
 If your service fetches internal addresses from requests on purpose, such as a proxy or an internal gateway, switch off the `ssrf` rule after applying.
 

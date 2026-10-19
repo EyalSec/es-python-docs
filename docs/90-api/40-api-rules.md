@@ -212,6 +212,89 @@ For es-python the keys are `socket`, `file`, `stdin`, `foreign`, `env`, `make_vu
 
 **Two keys are spelled differently in a rule.** The value you send here is a setting key, with underscores; a rule's `source` field takes a source name. They differ in two places: the setting `weak_random` is the rule source `weak-random`, and the setting `db_rows` is the rule source `db`. A rule written with the setting spelling is refused. See [spelling](../40-detection/20-taint-sources.md#spelling).
 
+## Web protection {#web-protection}
+
+es-python's [web protection](../40-detection/70-web-protection.md) settings and your account's blocked clients. Settings work like taint sources: stored for your account or for one machine, with a machine's own value winning. A running program picks a change up within about 30 seconds, except the first time web protection is turned on for a program started with everything off, which needs one restart.
+
+### Read web protection settings {#read-web-protection}
+
+`GET /api/web_protection/` returns the settings stored in one scope and the values that apply where nothing is stored. `machine` is a `public_id`, or empty for your account.
+
+```
+GET /api/web_protection/?machine=3f6c1a52-8e0b-4d2a-9c1e-5b7d2f0a9e41
+```
+
+```json
+{ "settings":  { "rate": "on", "rate.limit": "", "client_header": "X-Real-IP", "...": "" },
+  "inherited": { "rate": "off", "rate.limit": "100", "client_header": "X-Forwarded-For", "...": "" },
+  "can_block": true }
+```
+
+An empty value in `settings` means nothing is stored in this scope. `can_block` is `false` when your plan has no Raise; settings that refuse requests then cannot be saved.
+
+### Set a web protection setting {#set-web-protection}
+
+`PUT /api/web_protection/` stores one setting in one scope and answers **204**. JSON body: `machine` (a `public_id`, or `""` for your account), `key` and `value`. An empty `value` clears the setting. An unknown key or a value out of range is a 400 with the reason; a setting that refuses requests without Raise on your plan is a 403. `autoblock` and `autoblock.hours` exist only for the account.
+
+```bash
+curl -s -X PUT https://eyalsec.com/api/web_protection/ \
+  -H "X-API-Key: $EYALSEC_KEY" -H 'Content-Type: application/json' \
+  -d '{"machine":"","key":"rate","value":"on"}'
+```
+
+| Key | Values |
+|-----|--------|
+| `client` | `header` or `ip` |
+| `client_header` | a header name, such as `X-Forwarded-For` |
+| `client_proxies` | 1 to 16 |
+| `request_context` | `on` or `off` |
+| `rate`, `block` | `on` or `off` |
+| `rate.limit` | 1 to 1000000 requests |
+| `rate.window` | 1 to 86400 seconds |
+| `rate.action` | `block` or `report` |
+| `check.smuggling`, `check.reflect`, `check.redirect`, `check.host`, `check.cards`, `check.headers` | `on` or `off` |
+| `hosts` | your host names, comma separated, such as `shop.example,*.shop.example` (up to 20) |
+| `routes` | `on` or `off`: keep the route inventory |
+| `autoblock` | `off`, `attacks` or `severe` (account only) |
+| `autoblock.hours` | 1 to 720 (account only) |
+
+### List blocked clients {#list-blocked-clients}
+
+`GET /api/web_protection/blocklist/` lists your blocked clients, newest first. Expired entries are left out.
+
+```json
+{ "entries": [ { "id": 4, "address": "203.0.113.0/24", "source": "manual",
+                 "reason": "scanner", "created_at": "2026-10-14T09:12:03Z",
+                 "expires_at": null } ],
+  "limit": 5000 }
+```
+
+`source` is `auto` for an entry auto-block added.
+
+### Block a client {#block-client}
+
+`POST /api/web_protection/blocklist/` adds an address or range and answers **201** with the entry. JSON body: `address`, and optionally `reason` and `hours` until it expires (0 or absent for never). A range wider than /8 (IPv4) or /32 (IPv6) is a 400, and a full list is a 409.
+
+```bash
+curl -s https://eyalsec.com/api/web_protection/blocklist/ \
+  -H "X-API-Key: $EYALSEC_KEY" -H 'Content-Type: application/json' \
+  -d '{"address":"203.0.113.7","reason":"scanner","hours":24}'
+```
+
+### Unblock a client {#unblock-client}
+
+`DELETE /api/web_protection/blocklist/{id}/` removes one entry and answers **204**. An entry that is not yours is a 404.
+
+### List routes {#list-routes}
+
+`GET /api/web_protection/routes/` lists the routes your applications served while **routes** is on, with request counts by status class and how many events happened on each. Routes with events come first.
+
+```json
+{ "routes": [ { "machine": "shop-1", "method": "GET", "route": "/search",
+                "hits": 5120, "s2xx": 5100, "s3xx": 0, "s4xx": 18, "s5xx": 2,
+                "events": 3, "last_seen": "2026-10-15T08:10:00Z" } ] }
+```
+
 ## Unique events {#unique-events}
 
 The unique-event definition decides which differences make two detections separate events. Detections that match on every field of the definition land on one event row whose count goes up. See [Unique event](../40-detection/60-unique-event.md).
@@ -263,3 +346,49 @@ curl -s -X PUT https://eyalsec.com/api/event_uniqueness/ \
 ```
 
 The change applies to detections from now on; it does not regroup what is already stored. A field that was not part of the definition was not kept for each detection: when detections merged, only the latest one's trace and origin were kept. So turning a field on later cannot split events that already merged. Your [event quota](../20-account/90-plans.md#event-quota) counts events, so a finer definition, which turns the same detections into more events, reaches the quota sooner.
+
+## Outbound connections {#egress}
+
+These two endpoints read and write the es-python [outbound connections](../40-detection/70-outbound-connections.md) policy: which addresses and URLs your programs may connect to. There is one policy for your account and, optionally, one per es-python machine. A machine checks its own rules first, then your account's.
+
+### Read the policy {#read-egress}
+
+`GET /api/egress/` returns the policy for your account, or for one machine when you pass `machine` (a `public_id`).
+
+```
+GET /api/egress/?machine=7c1e4f0a-0000-4000-8000-000000000000
+```
+
+```json
+{ "machine": "7c1e4f0a-0000-4000-8000-000000000000",
+  "scope": { "mode": "all", "default": null, "on_violation": null,
+             "rules": [ { "action": "allow", "target": "*.stripe.com:443", "note": "payments" } ] },
+  "account": { "mode": null, "default": "deny", "on_violation": null,
+               "rules": [ { "action": "deny", "target": "@metadata", "note": "" } ] },
+  "effective": { "mode": "all", "default": "deny", "on_violation": "block",
+                 "rules": [ { "action": "allow", "target": "*.stripe.com:443", "note": "payments" },
+                            { "action": "deny", "target": "@metadata", "note": "" } ] },
+  "defaults": { "mode": "untrusted", "default": "allow", "on_violation": "block" },
+  "max_rules": 128, "keywords": ["@internal", "@metadata"] }
+```
+
+`scope` is what this scope stores; `null` means it inherits. `effective` is what the machine runs under, with the rules in the order they are checked.
+
+### Set the policy {#set-egress}
+
+`PUT /api/egress/` replaces one scope's settings and its whole rule list, and answers **200** with the same body as `GET`.
+
+```
+PUT /api/egress/
+```
+
+JSON body: `machine` (a `public_id`, or `""` for your account), `mode` (`untrusted` or `all`), `default` (`allow` or `deny`), `on_violation` (`block` or `report`) and `rules`, an ordered list of `{action, target, note}`. Send `null` for a setting to inherit it. The [target grammar](../40-detection/70-outbound-connections.md#targets) is the same as on the dashboard. A bad row answers **400** with its row number; the stored policy is left as it was.
+
+```bash
+curl -s -X PUT https://eyalsec.com/api/egress/ \
+  -H "X-API-Key: es2_EXAMPLEKEYdoNotUse0000000000000000000000" \
+  -H "Content-Type: application/json" \
+  -d '{"rules":[{"action":"deny","target":"@internal"},{"action":"deny","target":"@metadata"}]}'
+```
+
+Machines pick the change up on their next config check, within about 30 seconds.

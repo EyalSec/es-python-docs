@@ -67,7 +67,7 @@ The machine's install was seen from a second computer, or showed signs of tamper
 
 A newer EyalSec build exists for this machine. Nothing is broken; to take it, [reinstall](../30-machines/50-manage-machines.md#reinstall) the machine and restart your programs.
 
-## A package misbehaves under es-python {#package-problem}
+## A package behaves differently under es-python {#package-problem}
 
 If a library that works with your regular Python fails under es-python, first check which copy imports with `es-python -m _eyalsec_bridge`; see [Bundled libraries](../80-es-python/30-packages.md#which-copy). If the problem is a version conflict with a bundled library, let your own copy of that library win with `ES2_PREFER_APP_LIBS`. If a package compiled for your regular Python is the problem, try `ES2_NO_SYSTEM_SITE=1` or a virtual environment. See [Packages and libraries](../80-es-python/30-packages.md).
 

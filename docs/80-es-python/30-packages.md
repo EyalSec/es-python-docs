@@ -33,7 +33,7 @@ es-python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Inside a virtual environment, your environment's own copy of a [bundled library](#bundled-libraries) may be the one that imports. es-python tells you when that happens; see [Coverage gaps](#coverage-gaps).
+Inside a virtual environment, your environment's own copy of a [bundled library](#bundled-libraries) may be the one that imports. es-python tells you when that happens; see [Coverage reporting](#coverage-gaps).
 
 ## Bundled libraries {#bundled-libraries}
 
@@ -74,7 +74,7 @@ If a library you name is one es-python watches, it is not watched for that run.
 ES2_NO_BUNDLED_LIBS=1 es-python app.py
 ```
 
-### Coverage gaps {#coverage-gaps}
+### Coverage reporting {#coverage-gaps}
 
 Whenever your own copy of a watched library is the one that imports, the machine tells EyalSec, whether that came from `ES2_PREFER_APP_LIBS`, `ES2_NO_BUNDLED_LIBS`, a virtual environment, `PYTHONPATH`, or `pip install --target`. That way a library that is not being watched never looks like one that found nothing.
 
@@ -88,4 +88,4 @@ Set `ES2_NO_SYSTEM_SITE=1` to run es-python without your regular Python's instal
 ES2_NO_SYSTEM_SITE=1 es-python app.py
 ```
 
-Use this when a package compiled for your regular Python misbehaves under es-python. Inside a virtual environment the sharing is already off.
+Use this when a package compiled for your regular Python behaves differently under es-python. Inside a virtual environment the sharing is already off.

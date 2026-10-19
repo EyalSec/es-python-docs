@@ -21,8 +21,6 @@ Every change saves as soon as you make it, **Unique event** included. Close the 
 
 Each source and setting is listed under a plain name, with its technical name beside it in smaller type: **Network input** `socket`, **Files read** `file`, **Command line** `report_cmdline`, and so on. The technical name is what is stored and what a rule or the API uses; the full list is in [Names you see on screen](20-taint-sources.md#names). In a rule's **Source** field the options read the same way, for example **Network input (socket)**. The **What do these terms mean?** link at the top of the window opens the [glossary](../95-help/10-glossary.md).
 
-When a product cannot act on part of what the window offers, a short note under the title says so.
-
 ## Machine settings and account settings {#scope}
 
 Every setting exists at two levels: account-wide (global) and for one machine. You set the global level on the [Filters](../60-filters/10-filters.md#global) page and the machine level in the Configure window. A machine's own taint setting always wins over the global one.
@@ -72,6 +70,7 @@ A change reaches an es-python machine the next time the program starts, and also
 | a taint source, **Sent with each event**, identity or handoff | the next time the program starts |
 | a Show or Hide rule | immediately, on the dashboard (nothing is sent to the machine) |
 | **Discard suppressed events** | on the next event, without a restart (EyalSec applies it when events arrive) |
+| **Web protection** | within about 30 seconds, without a restart; the first time it is switched on for a program started with everything off, the next time the program starts |
 
 In detail, es-python fetches its configuration when a program starts, before your code runs, and then again every 30 seconds in the background. If EyalSec cannot be reached, the program runs with the last configuration it received. Taint settings are fixed for the life of a process, so after changing a source, restart the program to apply it.
 

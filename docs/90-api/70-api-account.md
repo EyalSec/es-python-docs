@@ -277,7 +277,7 @@ GET /api/onboarding_state/
 | `next_step` | One of `plan`, `add_machine`, `install`, `sources`, `run`, `first_event`, `done`. |
 | `empty_reason` | One sentence saying why the es-python events list is empty, or `""` when setup is not the reason. |
 
-## What the API does not do {#not-here}
+## Dashboard-only actions {#not-here}
 
 A few account actions are only available in the dashboard.
 

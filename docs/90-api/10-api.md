@@ -118,3 +118,12 @@ Each group of endpoints has its own page. Every endpoint there has a short descr
 - [Labels and notes](60-api-labels.md): your triage labels and your note on each event.
 - [Activity and account](70-api-account.md): your activity log, profile, password, two-factor settings and API key.
 - [Agent endpoints](80-api-agents.md): what the installed agents call, for reference.
+
+## OpenAPI description {#openapi}
+
+The whole API is also published as one OpenAPI 3.1 document, so you can load it into the tools you already use: Postman, Insomnia, Swagger UI, or a client generator.
+
+- [/openapi.json](https://eyalsec.com/openapi.json)
+- [/openapi.yaml](https://eyalsec.com/openapi.yaml)
+
+It covers every endpoint on these pages, with its parameters, an example request and answer, and whether a read-only key may call it. Fetching it needs no key. Each request it describes is signed the same way as above, with your key in the `X-API-Key` header.

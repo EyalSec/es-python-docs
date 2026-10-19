@@ -46,7 +46,7 @@ On es-python the Event column reads as a sentence: where the data came from, and
 >
 > `socket → os system`
 
-The smaller line underneath holds the same facts in technical terms: the [taint source](../40-detection/20-taint-sources.md) (`socket`), an arrow, and the sink label (`os system`). The source name is the one the [Configure](../40-detection/10-configure.md) window and a rule's Source field use, so you can copy it straight into a rule. When an event has no recorded source the sentence starts with "Untrusted data", and the smaller line shows the sink label alone. A few operations have no sentence yet; those rows show the sink label on its own, as before.
+The smaller line underneath holds the same facts in technical terms: the [taint source](../40-detection/20-taint-sources.md) (`socket`), an arrow, and the sink label (`os system`). The source name is the one the [Configure](../40-detection/10-configure.md) window and a rule's Source field use, so you can copy it straight into a rule. When an event has no recorded source the sentence starts with "Untrusted data", and the smaller line shows the sink label alone. A few operations show the sink label on its own.
 
 The sentence is worked out from the sink label alone. The opened row can say a little more, because it also reads the call path: see [What happened](20-event-detail.md#where). It never names the line of code on the collapsed row; open the row for the call path, or turn on [Source code](../40-detection/30-event-context.md#source-code) to see the lines themselves.
 

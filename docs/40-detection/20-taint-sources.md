@@ -46,13 +46,13 @@ A change to a source takes effect the next time the program starts. See [When a 
 
 ## Sources shown {#by-product}
 
-es-python shows the sources below. A note under the title of the Configure window or the Filters page says which controls it does not act on yet.
+es-python shows the sources below.
 
 | Product | Sources shown |
 |---------|---------------|
 | es-python | socket, file, stdin, foreign, env, make_vuln, argv, weak_random, hardcoded, identity, db_rows, handoff |
 
-On es-python, the **argv**, **weak_random**, **hardcoded** and **identity** controls do not change what it reports today. Use the flags described under each of them below instead.
+On es-python, the **argv**, **weak_random**, **hardcoded** and **identity** controls take effect from the October 2026 build. A machine on an older build ignores them until it is reinstalled; until then, use the flags described under each of them below.
 
 ## Source names in rules {#spelling}
 
@@ -120,12 +120,12 @@ blob = sys.stdin.buffer.read()   # untrusted, origin stdin
 **foreign** watches files that another user on the machine can write to. An attacker who can edit such a file controls what your program reads from it, and can run their own code inside your program if it loads the file as code. It does two things:
 
 - **Data read from those files.** When your program reads a file another user can write, for example with `open(path).read()`, the data is marked untrusted under **foreign** and followed to the operations it reaches, like any other source. A file only you can write is not marked; that is what **file** is for.
-- **Code loaded from those files.** When your program [loads code from such a file](https://eyalsec.com/vulnerabilities/untrusted-code-loading), it reports the loading itself, even while the program is starting and even if no data flows anywhere. On es-python this covers importing a module, running the main script, and `compile`, `exec` or `eval` of a file's contents.
+- **Code loaded from those files.** When your program [loads code from such a file](https://eyalsec.com/vulnerabilities/untrusted-code-loading), it reports the loading itself, even while the program is starting and even if no data flows anywhere. On es-python this covers importing a module (source, cached bytecode or a native extension module), running the main script, `compile`, `exec` or `eval` of a file's contents, starting such a file as a program (`subprocess`, `os.system`, `os.exec*`, `os.posix_spawn*`) and loading it as a library with `ctypes`.
 
-A file counts as one another user can change when someone other than you and root owns it, when anyone can write it, or when its group can write it and the group has other members. A file in a directory another user can write counts too. Files owned by root are trusted unless anyone can write them.
+A file counts as one another user can change when someone other than you and root owns it, when anyone can write it, when its group can write it and the group has other members, or when an access control list (`setfacl`) lets another user or a group with other members write it. A file in a directory another user can write counts too, unless the directory is sticky, like `/tmp`. Files owned by root are trusted unless anyone can write them.
 
 - **Switch on:** the **foreign** control, or `--make-foreign-vuln` / `ES2_MAKE_FOREIGN_VULN=1`. It is **not** included in `--make-everything-vuln`.
-- **Events you will see:** a data flow whose origin is the file's path, and for a code load `foreign-code:` followed by the file's path, once per file per process, so an import loop does not flood you. Under a [Raise rule](50-report-and-raise.md#raise) the load is stopped.
+- **Events you will see:** a data flow whose origin is the file's path, and for a code load `foreign-code:` followed by the file's path, once per file per process, so an import loop does not flood you. Under a [Raise rule](50-report-and-raise.md#raise) the load is stopped, every time it is tried. The [Block privilege escalation](../60-filters/20-rule-templates.md#block-privesc) template turns this source on for you.
 - **Side effect:** on es-python, switching **foreign** on also switches **socket** on, unless you set **socket** to **Off**.
 - **Shadowed modules:** es-python also reports a standard-library module that was replaced by a file of the same name somewhere else (event `shadow import`, rule source `shadow-import`).
 
@@ -140,7 +140,7 @@ ES2_MAKE_FOREIGN_VULN=1 ES2_FOREIGN_CODE_ALLOW=/opt/team-tools:/srv/shared es-py
 
 **env** marks the values of environment variables your program reads. Whoever starts a process controls its environment, so a value read from it is untrusted when something else builds that environment from user input.
 
-On es-python, values read from `os.environ` or `os.getenv()` are marked, and so are the command-line arguments in `sys.argv`. Only the value is marked, never the variable name.
+On es-python, values read from `os.environ` or `os.getenv()` are marked, and so are the command-line arguments in `sys.argv` while the **argv** control is **Unset** (see [argv](#argv)). Only the value is marked, never the variable name.
 
 - **Switch on:** the **env** control, or `--make-env-vuln` / `ES2_MAKE_ENV_VULN=1`.
 - **Origins you will see:** `env` for environment values and `argv` for command-line arguments.
@@ -155,7 +155,7 @@ target = sys.argv[1]               # untrusted, origin argv
 
 **argv** marks the command-line arguments a program was started with. They are attacker-controlled when another program builds the command line from user input, and fully trusted when a person typed them.
 
-On es-python, arguments are covered by the **env** source: switch on **env** to track them. The **argv** control has no effect on an es-python machine.
+On es-python, arguments follow the **env** source while the **argv** control is **Unset**, so switching on **env** tracks them too. Set **argv** to **On** or **Off** to decide them on their own (October 2026 build and later).
 
 ## Test marker (make_vuln) {#make-vuln}
 
@@ -176,14 +176,14 @@ os.system("echo " + payload)     # event: untrusted data reached os system
 
 On es-python this covers `random.getrandbits` (which the rest of the `random` module uses) and `uuid1`. `uuid4` is not included, because it uses the operating system's secure generator.
 
-- **Switch on:** `--make-weakrandom-vuln` or `ES2_MAKE_WEAKRANDOM_VULN=1`, or `--make-everything-vuln`. The dashboard control does not reach es-python yet.
+- **Switch on:** the **weak_random** control (October 2026 build and later), or `--make-weakrandom-vuln` / `ES2_MAKE_WEAKRANDOM_VULN=1`, or `--make-everything-vuln`.
 - **In a rule:** spell it `weak-random` (see [Source names in rules](#spelling)).
 
 ## Credentials in source code (hardcoded) {#hardcoded}
 
 **hardcoded** finds credentials, API keys and encryption keys [written directly into your source code](https://eyalsec.com/vulnerabilities/hardcoded-credentials), and reports where they are used. It is the one source with a steady cost even when it finds nothing, so leave it off unless you are looking for this.
 
-- **Switch on:** `--make-secret-vuln` or `ES2_MAKE_SECRET_VULN=1`, or `--make-everything-vuln`. The dashboard control does not reach es-python yet.
+- **Switch on:** the **hardcoded** control (October 2026 build and later), or `--make-secret-vuln` / `ES2_MAKE_SECRET_VULN=1`, or `--make-everything-vuln`.
 
 ## Data read from a database (db_rows) {#db-rows}
 
@@ -199,7 +199,7 @@ It marks a lot of data on a busy application, which is why it is a source of its
 
 **identity** is not a source of untrusted data. It is a switch for a check of your database queries: it compares the schema with the values bound to each query and reports a username stored in one form but looked up in another, or a check-then-insert race on a column with no unique constraint.
 
-It is shown for es-python only, is off by default, and does not change what es-python reports today.
+It is shown for es-python only and is off by default. Set it to **On** to run the check (October 2026 build and later); it has no flag.
 
 ## Follow into the browser (handoff) {#handoff}
 
@@ -229,3 +229,4 @@ A few names appear in a rule's Source list but have no control in Taint sources,
 | `shadow-import` | **foreign** (es-python) |
 | `fuzzer` | the fuzzing flags (es-python) |
 | `db` | **db_rows** |
+| `http` | [Web protection](70-web-protection.md) (es-python): the events its checks report |
