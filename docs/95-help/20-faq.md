@@ -18,9 +18,9 @@ EyalSec detects attacker data reaching a dangerous operation: SQL injection, com
 
 Yes: EyalSec checks the dangerous operation itself, so a flaw inside Django or any installed library is covered like your own code, CVE or not.
 
-### Does EyalSec produce false positives? {#false-positives}
+### What does an EyalSec event tell me? {#what-an-event-means}
 
-An EyalSec event is a confirmed flow: untrusted data really reached a dangerous operation. You still judge whether it is exploitable; parameterized queries never fire. See [Suppressed events](../50-events/50-suppressed-events.md) and [Rules](../40-detection/40-rules.md) for hiding flows you expect.
+An EyalSec event is a confirmed flow: untrusted data reached a dangerous operation, with the value, source and path. Parameterized queries never fire. See [Suppressed events](../50-events/50-suppressed-events.md) and [Rules](../40-detection/40-rules.md) for hiding flows you expect.
 
 ### How is EyalSec different from a WAF, SAST, SCA or RASP? {#compared}
 
@@ -66,9 +66,9 @@ Yes, as long as each uses a different Python version: each installs its own `es-
 
 Questions about day-to-day behavior.
 
-### How much does es-python slow an application down? {#speed}
+### How fast does es-python run? {#speed}
 
-It depends on which sources you switch on: with none, es-python runs at regular Python speed. Measure it on your own application. See [Speed](../80-es-python/10-running-es-python.md#speed) and [sources](10-glossary.md#source).
+You choose what it watches: with no sources on, es-python runs at regular Python speed. Measure it on your own application. See [Speed](../80-es-python/10-running-es-python.md#speed) and [sources](10-glossary.md#source).
 
 ### What is the difference between Report and Report and Raise? {#modes}
 

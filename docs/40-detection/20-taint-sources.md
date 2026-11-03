@@ -83,7 +83,7 @@ s.sendall(b"GET / HTTP/1.0\r\n\r\n")
 data = s.recv(4096)        # untrusted, origin socket:connected
 ```
 
-**Limits.** When **socket** is the only source switched on, data read with a raw `os.read()` on a socket is not marked; switching on any other source as well restores it. Older [socket-only](../30-machines/10-machines.md#socket-only) machines can use this source and no other.
+**Scope.** When **socket** is the only source switched on, data read with a raw `os.read()` on a socket is not marked; switching on any other source as well restores it. Older [socket-only](../30-machines/10-machines.md#socket-only) machines can use this source and no other.
 
 ## Files read (file) {#file}
 
@@ -99,7 +99,7 @@ ES2_MAKE_FILE_VULN=1 es-python -c 'print(open("/etc/hostname").read())'
 # the file contents are untrusted, origin fileio.readall(candidate)
 ```
 
-**Limits.** Checking each read adds some cost to programs that read many files.
+**Good to know.** Checking each read does more work in programs that read many files.
 
 ## Standard input (stdin) {#stdin}
 

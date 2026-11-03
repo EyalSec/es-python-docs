@@ -101,7 +101,7 @@ It prints the account name and the [machine name](../30-machines/10-machines.md)
 
 ## Speed {#speed}
 
-How much es-python slows a program down depends on the sources you switch on. With few sources on, most programs run close to their regular speed; each extra source adds work, and **file** on a program that reads many files adds the most. Measure your own workload before turning everything on in production.
+You set the speed by choosing sources. With few sources on, most programs run close to their regular speed; each extra source does more tracking, and **file** on a program that reads many files does the most. Measure your own workload before turning everything on in production.
 
 ## Reinstalling and updating {#update}
 

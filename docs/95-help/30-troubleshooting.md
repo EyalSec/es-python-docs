@@ -67,9 +67,9 @@ The machine's install was seen from a second computer, or showed signs of tamper
 
 A newer EyalSec build exists for this machine. Nothing is broken; to take it, [reinstall](../30-machines/50-manage-machines.md#reinstall) the machine and restart your programs.
 
-## A package behaves differently under es-python {#package-problem}
+## Choosing which copy of a package loads {#package-problem}
 
-If a library that works with your regular Python fails under es-python, first check which copy imports with `es-python -m _eyalsec_bridge`; see [Bundled libraries](../80-es-python/30-packages.md#which-copy). If the problem is a version conflict with a bundled library, let your own copy of that library win with `ES2_PREFER_APP_LIBS`. If a package compiled for your regular Python is the problem, try `ES2_NO_SYSTEM_SITE=1` or a virtual environment. See [Packages and libraries](../80-es-python/30-packages.md).
+To see which copy of a library es-python imports, run `es-python -m _eyalsec_bridge`; see [Bundled libraries](../80-es-python/30-packages.md#which-copy). To let your own copy of a library win over a bundled one, set `ES2_PREFER_APP_LIBS`. To keep packages compiled for your regular Python out of es-python, set `ES2_NO_SYSTEM_SITE=1` or use a virtual environment. See [Packages and libraries](../80-es-python/30-packages.md).
 
 ## I cannot sign in {#locked-out}
 

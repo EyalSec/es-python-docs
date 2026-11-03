@@ -88,4 +88,4 @@ Set `ES2_NO_SYSTEM_SITE=1` to run es-python without your regular Python's instal
 ES2_NO_SYSTEM_SITE=1 es-python app.py
 ```
 
-Use this when a package compiled for your regular Python behaves differently under es-python. Inside a virtual environment the sharing is already off.
+Use this to keep packages compiled for your regular Python out of es-python. Inside a virtual environment the sharing is already off.
