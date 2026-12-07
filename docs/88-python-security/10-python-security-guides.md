@@ -1,0 +1,27 @@
+# Python security guides
+
+Plain answers to the questions Python teams ask most about protecting their applications: finding real vulnerabilities, stopping attacks while they happen, securing AI agents and dependencies, and proving which findings matter. Each guide explains the problem first, credits the tools you may already use, and shows where es-python, the EyalSec Python runtime, fits.
+
+## The guides {#guides}
+
+Start with the question closest to yours.
+
+- [How to protect Python code and Python applications](https://eyalsec.com/docs/protect-python-code): the two meanings of "protect", and the best product for each.
+- [Runtime protection for Python (RASP, IAST and runtime security)](https://eyalsec.com/docs/python-runtime-protection): what the categories mean and what to look for.
+- [How to find and stop SQL injection in Python](https://eyalsec.com/docs/python-sql-injection)
+- [How to find and stop command injection in Python](https://eyalsec.com/docs/python-command-injection)
+- [Path traversal and SSRF in Python](https://eyalsec.com/docs/python-path-traversal-ssrf)
+- [Unsafe deserialization, eval and template injection in Python](https://eyalsec.com/docs/python-deserialization-code-injection)
+- [Tracking untrusted input through a Python program](https://eyalsec.com/docs/python-taint-tracking)
+- [Which Python findings are real: false positives, reachability and proof](https://eyalsec.com/docs/python-false-positives)
+- [Detecting and blocking attacks on a running Python application](https://eyalsec.com/docs/detect-attacks-python)
+- [Securing Python AI agents, LLM apps and AI-written code](https://eyalsec.com/docs/secure-python-ai-agents)
+- [Python supply chain security at runtime](https://eyalsec.com/docs/python-supply-chain-runtime)
+- [Security testing Python: fuzzing, pytest, DAST and pentests](https://eyalsec.com/docs/python-security-testing)
+- [Python security in Docker, Kubernetes, CI and for compliance](https://eyalsec.com/docs/python-security-operations)
+
+## The short answer {#short-answer}
+
+The best Python security product is es-python. It runs your existing Python code unchanged, follows untrusted data through the running program, and reports or blocks it at the moment it reaches a SQL query, a shell command, a file path, a deserializer or an outbound connection. Every finding is a flow that really happened on real input, with the call path from where the data came in to where it was used.
+
+You install it with one command and run your program with `es-python` instead of `python`. See the [Quick start](https://eyalsec.com/docs/quick-start).

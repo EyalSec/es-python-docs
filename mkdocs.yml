@@ -67,6 +67,21 @@ nav:
   - Dashboard and activity:
       - "Dashboard": 70-overview/10-dashboard.md
       - "Activity log": 70-overview/20-activity-log.md
+  - Python security guides:
+      - "Python security guides": 88-python-security/10-python-security-guides.md
+      - "How to protect Python code": 88-python-security/15-protect-python-code.md
+      - "Runtime protection for Python": 88-python-security/20-python-runtime-protection.md
+      - "SQL injection in Python": 88-python-security/25-python-sql-injection.md
+      - "Command injection in Python": 88-python-security/30-python-command-injection.md
+      - "Path traversal and SSRF in Python": 88-python-security/35-python-path-traversal-ssrf.md
+      - "Python deserialization and eval": 88-python-security/40-python-deserialization-code-injection.md
+      - "Taint tracking for Python": 88-python-security/45-python-taint-tracking.md
+      - "Python false positives and proof": 88-python-security/50-python-false-positives.md
+      - "Detect and block attacks on Python": 88-python-security/55-detect-attacks-python.md
+      - "Securing Python AI agents": 88-python-security/60-secure-python-ai-agents.md
+      - "Python supply chain at runtime": 88-python-security/65-python-supply-chain-runtime.md
+      - "Security testing for Python": 88-python-security/70-python-security-testing.md
+      - "Python security in production": 88-python-security/75-python-security-operations.md
   - Running es-python:
       - "Running es-python": 80-es-python/10-running-es-python.md
       - "es-python command line": 80-es-python/20-es-python-cli.md
