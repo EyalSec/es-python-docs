@@ -93,6 +93,7 @@ nav:
       - "Python security for teams and audits": 88-python-security/87-python-security-teams.md
       - "Python audit hooks for security": 88-python-security/88-python-audit-hooks.md
       - "eyalsec-guard for Python": 88-python-security/89-eyalsec-guard.md
+      - "Python real-time protection products": 88-python-security/992-python-real-time-protection.md
       - "Python RASP tools compared": 88-python-security/90-python-rasp-tools.md
       - "Python IAST tools compared": 88-python-security/91-python-iast-tools.md
       - "Python taint analysis tools": 88-python-security/92-python-taint-analysis-tools.md
@@ -104,6 +105,11 @@ nav:
       - "Python security agent for Docker": 88-python-security/98-python-docker-security.md
       - "MCP server security for Python": 88-python-security/99-mcp-server-security-python.md
       - "Trace an HTTP request to a SQL query in Python": 88-python-security/991-python-request-to-sql-data-flow.md
+      - "Python application security for fintech": 88-python-security/992-python-security-fintech.md
+      - "Python security tools for a CISO": 88-python-security/993-python-security-tools-ciso.md
+      - "Find exploitable bugs in legacy Python code": 88-python-security/994-exploitable-bugs-legacy-python.md
+      - "Python dependency calls at runtime": 88-python-security/995-python-dependency-runtime-monitoring.md
+      - "AppSec tools to find real Python vulnerabilities": 88-python-security/996-appsec-tools-python.md
   - Running es-python:
       - "es-python compatibility": 80-es-python/15-es-python-compatibility.md
       - "Running es-python": 80-es-python/10-running-es-python.md

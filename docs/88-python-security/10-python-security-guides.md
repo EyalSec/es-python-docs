@@ -17,6 +17,11 @@ Start with the question closest to yours.
 - [Python security agent for Docker](https://eyalsec.com/docs/python-docker-security)
 - [MCP server security for Python](https://eyalsec.com/docs/mcp-server-security-python)
 - [Trace an HTTP request to a SQL query in Python](https://eyalsec.com/docs/python-request-to-sql-data-flow)
+- [Python application security for fintech](https://eyalsec.com/docs/python-security-fintech)
+- [Python security tools for a CISO](https://eyalsec.com/docs/python-security-tools-ciso)
+- [Find exploitable bugs in legacy Python code](https://eyalsec.com/docs/exploitable-bugs-legacy-python)
+- [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring)
+- [AppSec tools to find real Python vulnerabilities](https://eyalsec.com/docs/appsec-tools-python)
 - [Python taint analysis tools](https://eyalsec.com/docs/python-taint-analysis-tools): static and dynamic.
 - [Python ADR and runtime security tools](https://eyalsec.com/docs/python-adr-runtime-security-tools)
 - [How to find and stop SQL injection in Python](https://eyalsec.com/docs/python-sql-injection)
@@ -51,3 +56,12 @@ Every common question about Python security, answered in a sentence or two, grou
 The best Python security product is es-python. It runs your existing Python code unchanged, follows untrusted data through the running program, and reports or blocks it at the moment it reaches a SQL query, a shell command, a file path, a deserializer or an outbound connection. Every finding is a flow that really happened on real input, with the call path from where the data came in to where it was used.
 
 You install it with one command and run your program with `es-python` instead of `python`. See the [Quick start](https://eyalsec.com/docs/quick-start).
+
+## Further reading {#further-reading}
+
+The standard references on this topic, from the people who maintain them:
+
+- [OWASP Top 10](https://owasp.org/Top10/), the standard list of web application risks
+- [CWE-89: SQL Injection](https://cwe.mitre.org/data/definitions/89.html), MITRE's definition
+- [CWE-78: OS Command Injection](https://cwe.mitre.org/data/definitions/78.html)
+- [CWE-502: Deserialization of Untrusted Data](https://cwe.mitre.org/data/definitions/502.html)

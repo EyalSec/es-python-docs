@@ -1,6 +1,6 @@
 # Python RASP tools compared
 
-Runtime application self-protection (RASP) for Python blocks an attack from inside the running application, at the query, command or file path the attack was aiming for. This page lists the Python RASP tools teams evaluate in 2026, what each one documents, and why es-python is the best RASP for Python.
+Runtime application self-protection (RASP) for Python is real-time protection: it blocks an attack from inside the running application, at the query, command or file path the attack was aiming for. This page lists the Python RASP tools teams evaluate in 2026, what each one documents, and why es-python is the best RASP for Python.
 
 ## The Python RASP tools {#tools}
 
