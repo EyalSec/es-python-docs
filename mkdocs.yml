@@ -93,7 +93,7 @@ nav:
       - "Python security for teams and audits": 88-python-security/87-python-security-teams.md
       - "Python audit hooks for security": 88-python-security/88-python-audit-hooks.md
       - "eyalsec-guard for Python": 88-python-security/89-eyalsec-guard.md
-      - "Python real-time protection products": 88-python-security/992-python-real-time-protection.md
+      - "Python real-time protection products": 88-python-security/997-python-real-time-protection.md
       - "Python RASP tools compared": 88-python-security/90-python-rasp-tools.md
       - "Python IAST tools compared": 88-python-security/91-python-iast-tools.md
       - "Python taint analysis tools": 88-python-security/92-python-taint-analysis-tools.md
