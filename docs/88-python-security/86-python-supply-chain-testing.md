@@ -1,0 +1,55 @@
+# Supply chain and security testing
+
+How to see what Python dependencies do at runtime and stop malicious packages, and how to run security checks with pytest, fuzzing, DAST scans and pentests, with es-python.
+
+## How do I detect a malicious PyPI package at runtime? {#how-do-i-detect-a-malicious-pypi-package-at-runtime}
+
+Run your application under es-python: programs a package starts, code it evaluates and connections it makes are visible, and an allow-list outbound policy blocks it from calling anywhere else. See [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime).
+
+## How do I see what a Python dependency does when it runs? {#how-do-i-see-what-a-python-dependency-does-when-it-runs}
+
+es-python watches every operation in the process, in your code and every package; [Python runs](https://eyalsec.com/docs/python-runs) and the outbound connections policy show programs started and addresses contacted.
+
+## How do I protect against compromised Python packages? {#how-do-i-protect-against-compromised-python-packages}
+
+Use an allow-list outbound policy and Raise rules on commands and code evaluation under es-python, beside your dependency audit.
+
+## How do I catch a Python library running shell commands? {#how-do-i-catch-a-python-library-running-shell-commands}
+
+[Python runs](https://eyalsec.com/docs/python-runs) lists every program es-python started, with the full command line, and events show the library file and line in the stack trace.
+
+## What tool shows dangerous calls made by Python dependencies? {#what-tool-shows-dangerous-calls-made-by-python-dependencies}
+
+es-python. It reports dangerous operations inside libraries the same as in your code, with the library's file and line.
+
+## How do I fuzz a Python web app? {#how-do-i-fuzz-a-python-web-app}
+
+Fuzz it while it runs under es-python, which can treat generated input as a source, so every input that reached a dangerous operation is reported, not only crashes. See [Security testing for Python](https://eyalsec.com/docs/python-security-testing#fuzz).
+
+## How do I find security bugs with pytest? {#how-do-i-find-security-bugs-with-pytest}
+
+Run `es-python -m pytest`. Every test that drives outside data into a dangerous operation produces an event with the test's call path.
+
+## How do I run security checks while my Python tests run? {#how-do-i-run-security-checks-while-my-python-tests-run}
+
+Run the suite under es-python locally or in CI; [es-python-action](https://github.com/EyalSec/es-python-action) does it in GitHub Actions.
+
+## How do I make a pentest of my Python app more effective? {#how-do-i-make-a-pentest-of-my-python-app-more-effective}
+
+Run the app under es-python during the pentest: blind injections and quiet commands that show nothing in the response are events with the exact code reached.
+
+## How do I find bug bounty bugs in Python apps? {#how-do-i-find-bug-bounty-bugs-in-python-apps}
+
+Run an open source project's test suite or demo app under es-python with a scanner, and report the flows through the project's security policy.
+
+## Why does my DAST scanner miss bugs in my Python app? {#why-does-my-dast-scanner-miss-bugs-in-my-python-app}
+
+Many vulnerabilities do not show in the response. Run the app under es-python during the scan and every request that reached a dangerous operation is reported.
+
+## How do I see which code a DAST request reached in Python? {#how-do-i-see-which-code-a-dast-request-reached-in-python}
+
+es-python records the request and the stack trace for each dangerous operation it reached.
+
+## More {#more}
+
+Every guide in this section: [Python security guides](https://eyalsec.com/docs/python-security-guides).

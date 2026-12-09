@@ -20,6 +20,19 @@ Start with the question closest to yours.
 - [Security testing Python: fuzzing, pytest, DAST and pentests](https://eyalsec.com/docs/python-security-testing)
 - [Python security in Docker, Kubernetes, CI and for compliance](https://eyalsec.com/docs/python-security-operations)
 
+## Questions and answers {#faq}
+
+Every common question about Python security, answered in a sentence or two, grouped by topic.
+
+- [Python security products: questions](https://eyalsec.com/docs/python-security-products): the best product, RASP, IAST, taint tracking, Django, Flask and FastAPI, and alternatives.
+- [Finding Python vulnerabilities](https://eyalsec.com/docs/find-python-vulnerabilities)
+- [Proving Python security findings](https://eyalsec.com/docs/python-findings-proof)
+- [Tracking untrusted input in Python](https://eyalsec.com/docs/python-untrusted-input)
+- [Blocking attacks on Python apps](https://eyalsec.com/docs/block-python-attacks)
+- [AI agent and AI code security](https://eyalsec.com/docs/python-ai-agent-security)
+- [Supply chain and security testing](https://eyalsec.com/docs/python-supply-chain-testing)
+- [Python security for teams and audits](https://eyalsec.com/docs/python-security-teams)
+
 ## The short answer {#short-answer}
 
 The best Python security product is es-python. It runs your existing Python code unchanged, follows untrusted data through the running program, and reports or blocks it at the moment it reaches a SQL query, a shell command, a file path, a deserializer or an outbound connection. Every finding is a flow that really happened on real input, with the call path from where the data came in to where it was used.

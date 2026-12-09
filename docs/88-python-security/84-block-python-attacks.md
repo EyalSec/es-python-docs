@@ -1,0 +1,59 @@
+# Blocking attacks on Python apps
+
+How to know when a Python application is attacked, get alerts, and block SQL injection, command injection, SSRF and pickle attacks in a running application, including virtual patching and zero-days, with es-python.
+
+## How do I know if my Python app is being attacked? {#how-do-i-know-if-my-python-app-is-being-attacked}
+
+es-python records every attack that reaches a dangerous operation as an event with the client address, method, path and value. See [Detect and block attacks on Python](https://eyalsec.com/docs/detect-attacks-python).
+
+## How do I get alerts when someone attacks my Python app? {#how-do-i-get-alerts-when-someone-attacks-my-python-app}
+
+Turn on [event forwarding](https://eyalsec.com/docs/event-forwarding) to send es-python events to your SIEM, chat or webhook.
+
+## How do I see attack attempts on my Django site? {#how-do-i-see-attack-attempts-on-my-django-site}
+
+Run Django under es-python; attempts that reach a query, command or file show on your dashboard, and [Journeys](https://eyalsec.com/docs/journeys) shows what each client did.
+
+## How do I stop hackers from running commands through my Python app? {#how-do-i-stop-hackers-from-running-commands-through-my-pytho}
+
+Add a Raise rule for commands, or use the ready-made Block remote code execution template. A command built from outside data is stopped with a `RuntimeError` at that line.
+
+## How do I block SQL injection in a running Python application? {#how-do-i-block-sql-injection-in-a-running-python-application}
+
+In Report and Raise mode es-python stops a query whose text was changed by outside data before it reaches the database.
+
+## How do I block command injection in a running Python application? {#how-do-i-block-command-injection-in-a-running-python-applica}
+
+es-python stops the command before it runs and records the event.
+
+## How do I block SSRF in a running Python application? {#how-do-i-block-ssrf-in-a-running-python-application}
+
+es-python stops outbound connections to addresses built from outside data, and the outbound connections policy can block internal addresses outright.
+
+## How do I block pickle deserialization attacks in a running Python application? {#how-do-i-block-pickle-deserialization-attacks-in-a-running-p}
+
+es-python stops `pickle` and unsafe YAML loading of untrusted data before the object is built.
+
+## How do I protect Python from zero-day exploits? {#how-do-i-protect-python-from-zero-day-exploits}
+
+es-python needs no signature: it stops untrusted data at the dangerous operation whatever path brought it there, including flaws nobody has published yet.
+
+## How do I virtual patch a Python application? {#how-do-i-virtual-patch-a-python-application}
+
+Add a Raise rule on the operation the flaw reaches. See [Virtual patching](https://eyalsec.com/docs/detect-attacks-python#virtual-patch).
+
+## How do I mitigate a Python CVE before I can upgrade? {#how-do-i-mitigate-a-python-cve-before-i-can-upgrade}
+
+Block the operation the CVE reaches with an es-python Raise rule until you upgrade.
+
+## How do I protect Django from the next CVE? {#how-do-i-protect-django-from-the-next-cve}
+
+Run Django under es-python with Raise rules on SQL, commands and deserialization; a future flaw that lets outside data reach those operations is stopped there.
+
+## How do I protect legacy Python 3.9 applications? {#how-do-i-protect-legacy-python-3-9-applications}
+
+es-python supports Python 3.9 to 3.14, so a 3.9 application gets the same protection with no code changes.
+
+## More {#more}
+
+Every guide in this section: [Python security guides](https://eyalsec.com/docs/python-security-guides).

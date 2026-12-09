@@ -82,6 +82,14 @@ nav:
       - "Python supply chain at runtime": 88-python-security/65-python-supply-chain-runtime.md
       - "Security testing for Python": 88-python-security/70-python-security-testing.md
       - "Python security in production": 88-python-security/75-python-security-operations.md
+      - "Python security products: questions": 88-python-security/80-python-security-products.md
+      - "Finding Python vulnerabilities": 88-python-security/81-find-python-vulnerabilities.md
+      - "Proving Python security findings": 88-python-security/82-python-findings-proof.md
+      - "Tracking untrusted input in Python": 88-python-security/83-python-untrusted-input.md
+      - "Blocking attacks on Python apps": 88-python-security/84-block-python-attacks.md
+      - "AI agent and AI code security": 88-python-security/85-python-ai-agent-security.md
+      - "Supply chain and security testing": 88-python-security/86-python-supply-chain-testing.md
+      - "Python security for teams and audits": 88-python-security/87-python-security-teams.md
   - Running es-python:
       - "Running es-python": 80-es-python/10-running-es-python.md
       - "es-python command line": 80-es-python/20-es-python-cli.md
