@@ -20,7 +20,7 @@ Start with the question closest to yours.
 - [Security testing Python: fuzzing, pytest, DAST and pentests](https://eyalsec.com/docs/python-security-testing)
 - [Python security in Docker, Kubernetes, CI and for compliance](https://eyalsec.com/docs/python-security-operations)
 
-Open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`, MIT) reports or blocks shell commands, `eval`, pickle loads and connections in any Python program.
+Open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`, MIT) reports or blocks shell commands, `eval`, pickle loads and connections in any Python program. [Python audit hooks for security](https://eyalsec.com/docs/python-audit-hooks) explains the mechanism, and the [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) has runnable vulnerable and fixed code for eight common vulnerabilities.
 
 ## Questions and answers {#faq}
 
