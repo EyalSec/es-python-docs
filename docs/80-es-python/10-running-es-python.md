@@ -1,6 +1,6 @@
 # Running es-python
 
-How to run your Python programs under es-python once a machine is installed, where it lives on disk, how Python versions sit side by side, and what to do when the command is not found.
+es-python is RASP and IAST for Python: it runs your Django, Flask or FastAPI application, worker, script or test suite unchanged and reports or blocks SQL injection, command injection, insecure deserialization, path traversal and SSRF at the operation. This page shows how to run your programs under it once a machine is installed, where it lives on disk, how Python versions sit side by side, and what to do when the command is not found.
 
 ## What es-python is {#what-it-is}
 
