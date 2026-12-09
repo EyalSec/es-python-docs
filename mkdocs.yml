@@ -7,6 +7,7 @@ repo_url: https://github.com/EyalSec/es-python-docs
 edit_uri: ""
 theme:
   name: readthedocs
+  custom_dir: overrides
   navigation_depth: 3
 markdown_extensions:
   - attr_list
