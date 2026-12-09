@@ -18,6 +18,18 @@ Run `pytest --eyalsec-guard`: the summary lists the processes, connections and f
 
 The `deserialization` category names every class a pickle loads, so `posix.system` or `subprocess.Popen` stands out, and block mode stops the load before the class is called.
 
+## How do I catch a Python library running shell commands? {#library-commands}
+
+Run the app or its tests under eyalsec-guard. Each `command` record carries the stack, so the library's file and line are named; `--block command` stops the process from starting.
+
+## How do I detect a malicious PyPI package at runtime? {#malicious-package}
+
+A malicious package usually starts a process, connects out or evaluates a string. `python -m eyalsec_guard --block command,code,network --allow-host '*.yourcompany.com' app.py` reports each attempt and stops it.
+
+## How do I monitor what a Python AI agent does at runtime? {#agent}
+
+Start the agent with `python -m eyalsec_guard --log agent.jsonl agent.py`: every tool call that runs a command, evaluates code, loads a pickle or connects out is one JSON line with the line of code behind it.
+
 ## How does it work? {#how}
 
 eyalsec-guard installs one Python audit hook ([PEP 578](https://peps.python.org/pep-0578/), `sys.addaudithook`) and turns the interpreter's audit events into readable records. The standard library's own use of `compile` and bytecode loading is left out, so what you see is about your program.
