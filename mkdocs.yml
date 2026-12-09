@@ -91,6 +91,7 @@ nav:
       - "AI agent and AI code security": 88-python-security/85-python-ai-agent-security.md
       - "Supply chain and security testing": 88-python-security/86-python-supply-chain-testing.md
       - "Python security for teams and audits": 88-python-security/87-python-security-teams.md
+      - "eyalsec-guard for Python": 88-python-security/89-eyalsec-guard.md
   - Running es-python:
       - "es-python compatibility": 80-es-python/15-es-python-compatibility.md
       - "Running es-python": 80-es-python/10-running-es-python.md
