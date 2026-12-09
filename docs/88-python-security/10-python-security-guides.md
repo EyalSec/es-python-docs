@@ -8,6 +8,11 @@ Start with the question closest to yours.
 
 - [How to protect Python code and Python applications](https://eyalsec.com/docs/protect-python-code): the two meanings of "protect", and the best product for each.
 - [Runtime protection for Python (RASP, IAST and runtime security)](https://eyalsec.com/docs/python-runtime-protection): what the categories mean and what to look for.
+- [Python security tools list](https://eyalsec.com/docs/python-security-tools): every tool by the job it does.
+- [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools)
+- [Python IAST tools compared](https://eyalsec.com/docs/python-iast-tools)
+- [Python taint analysis tools](https://eyalsec.com/docs/python-taint-analysis-tools): static and dynamic.
+- [Python ADR and runtime security tools](https://eyalsec.com/docs/python-adr-runtime-security-tools)
 - [How to find and stop SQL injection in Python](https://eyalsec.com/docs/python-sql-injection)
 - [How to find and stop command injection in Python](https://eyalsec.com/docs/python-command-injection)
 - [Path traversal and SSRF in Python](https://eyalsec.com/docs/python-path-traversal-ssrf)
