@@ -6,21 +6,31 @@ How to see what Python dependencies do at runtime and stop malicious packages, a
 
 Run your application under es-python: programs a package starts, code it evaluates and connections it makes are visible, and an allow-list outbound policy blocks it from calling anywhere else. See [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime).
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) reports and can block the processes, `eval` and connections a package attempts.
+
 ## How do I see what a Python dependency does when it runs? {#how-do-i-see-what-a-python-dependency-does-when-it-runs}
 
 es-python watches every operation in the process, in your code and every package; [Python runs](https://eyalsec.com/docs/python-runs) and the outbound connections policy show programs started and addresses contacted.
+
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) lists, per test, the processes, connections and file writes made: `pytest --eyalsec-guard`.
 
 ## How do I protect against compromised Python packages? {#how-do-i-protect-against-compromised-python-packages}
 
 Use an allow-list outbound policy and Raise rules on commands and code evaluation under es-python, beside your dependency audit.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) blocks what a package should never do at runtime, such as starting processes or evaluating strings.
+
 ## How do I catch a Python library running shell commands? {#how-do-i-catch-a-python-library-running-shell-commands}
 
 [Python runs](https://eyalsec.com/docs/python-runs) lists every program es-python started, with the full command line, and events show the library file and line in the stack trace.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) names the library file and line behind every command it starts.
+
 ## What tool shows dangerous calls made by Python dependencies? {#what-tool-shows-dangerous-calls-made-by-python-dependencies}
 
 es-python. It reports dangerous operations inside libraries the same as in your code, with the library's file and line.
+
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) shows them with the dependency's file and line in each record.
 
 ## How do I fuzz a Python web app? {#how-do-i-fuzz-a-python-web-app}
 
@@ -33,6 +43,8 @@ Run `es-python -m pytest`. Every test that drives outside data into a dangerous 
 ## How do I run security checks while my Python tests run? {#how-do-i-run-security-checks-while-my-python-tests-run}
 
 Run the suite under es-python locally or in CI; [es-python-action](https://github.com/EyalSec/es-python-action) does it in GitHub Actions.
+
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) adds `pytest --eyalsec-guard`, which lists risky operations per test and can fail a test that performs one.
 
 ## How do I make a pentest of my Python app more effective? {#how-do-i-make-a-pentest-of-my-python-app-more-effective}
 

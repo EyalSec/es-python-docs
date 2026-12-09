@@ -34,6 +34,8 @@ es-python credits sanitizers per sink: a value quoted with `shlex.quote` reachin
 
 es-python records the dangerous operations reached by outside data, [Python runs](https://eyalsec.com/docs/python-runs) lists every program started, and the outbound connections policy can record every address your program connects to.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) lists every shell command, `eval`, pickle load and outbound connection with the line that made it: `python -m eyalsec_guard app.py`.
+
 ## More {#more}
 
 Every guide in this section: [Python security guides](https://eyalsec.com/docs/python-security-guides).

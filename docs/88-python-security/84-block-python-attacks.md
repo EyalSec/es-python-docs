@@ -18,6 +18,8 @@ Run Django under es-python; attempts that reach a query, command or file show on
 
 Add a Raise rule for commands, or use the ready-made Block remote code execution template. A command built from outside data is stopped with a `RuntimeError` at that line.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) blocks every shell command except the programs you allow: `python -m eyalsec_guard --block command --allow-command '^convert$' app.py`.
+
 ## How do I block SQL injection in a running Python application? {#how-do-i-block-sql-injection-in-a-running-python-application}
 
 In Report and Raise mode es-python stops a query whose text was changed by outside data before it reaches the database.
@@ -26,13 +28,19 @@ In Report and Raise mode es-python stops a query whose text was changed by outsi
 
 es-python stops the command before it runs and records the event.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) stops commands your app should never run, with `--block command`.
+
 ## How do I block SSRF in a running Python application? {#how-do-i-block-ssrf-in-a-running-python-application}
 
 es-python stops outbound connections to addresses built from outside data, and the outbound connections policy can block internal addresses outright.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) stops connections to any host you did not allow, with `--block network --allow-host`.
+
 ## How do I block pickle deserialization attacks in a running Python application? {#how-do-i-block-pickle-deserialization-attacks-in-a-running-p}
 
 es-python stops `pickle` and unsafe YAML loading of untrusted data before the object is built.
+
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) names every class a pickle loads and stops `os.system` or `subprocess.Popen` with `--block deserialization`.
 
 ## How do I protect Python from zero-day exploits? {#how-do-i-protect-python-from-zero-day-exploits}
 

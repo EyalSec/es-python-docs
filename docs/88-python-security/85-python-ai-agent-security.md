@@ -6,6 +6,8 @@ How to stop prompt injection from running shell commands, secure tool calls and 
 
 Run the agent under es-python with Raise rules on commands, or the ready-made Block LLM and AI agent abuse template. The model's answer is treated as untrusted, so a command built from it is stopped. See [Securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents).
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) stops the agent from running shell commands or `eval`: `eyalsec_guard.install(block={"command", "code"})` at its entry point.
+
 ## How do I secure tool calls in an AI agent? {#how-do-i-secure-tool-calls-in-an-ai-agent}
 
 es-python follows model output into each tool and checks the operation the tool performs: a command, `eval`, a query, a file path or an outbound connection.
@@ -14,9 +16,13 @@ es-python follows model output into each tool and checks the operation the tool 
 
 es-python records `eval`, `exec` and commands reached by model output, with the text and call path.
 
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) reports every string the app evaluates and every process it starts, with the line.
+
 ## How do I monitor what a Python AI agent does at runtime? {#how-do-i-monitor-what-a-python-ai-agent-does-at-runtime}
 
 Run it under es-python: dangerous operations reached by outside data are events, every program it starts is listed in Python runs, and outbound connections can be recorded.
+
+Free and open source: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`) logs each command, `eval`, pickle load and connection the agent makes as one JSON line: `python -m eyalsec_guard --log agent.jsonl agent.py`.
 
 ## Best security product for an MCP server in Python? {#best-security-product-for-an-mcp-server-in-python}
 
