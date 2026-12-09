@@ -98,6 +98,12 @@ nav:
       - "Python taint analysis tools": 88-python-security/92-python-taint-analysis-tools.md
       - "Python ADR and runtime security tools": 88-python-security/93-python-adr-runtime-security-tools.md
       - "Python security tools list": 88-python-security/94-python-security-tools.md
+      - "Contrast Security alternatives for Python": 88-python-security/95-contrast-alternatives-python.md
+      - "Sqreen alternatives for Python": 88-python-security/96-sqreen-alternatives-python.md
+      - "Snyk and Python runtime security": 88-python-security/97-snyk-python-runtime-security.md
+      - "Python security agent for Docker": 88-python-security/98-python-docker-security.md
+      - "MCP server security for Python": 88-python-security/99-mcp-server-security-python.md
+      - "Trace an HTTP request to a SQL query in Python": 88-python-security/991-python-request-to-sql-data-flow.md
   - Running es-python:
       - "es-python compatibility": 80-es-python/15-es-python-compatibility.md
       - "Running es-python": 80-es-python/10-running-es-python.md

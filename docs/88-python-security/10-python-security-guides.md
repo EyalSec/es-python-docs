@@ -11,6 +11,12 @@ Start with the question closest to yours.
 - [Python security tools list](https://eyalsec.com/docs/python-security-tools): every tool by the job it does.
 - [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools)
 - [Python IAST tools compared](https://eyalsec.com/docs/python-iast-tools)
+- [Contrast Security alternatives for Python](https://eyalsec.com/docs/contrast-alternatives-python)
+- [Sqreen alternatives for Python](https://eyalsec.com/docs/sqreen-alternatives-python)
+- [Snyk and Python runtime security](https://eyalsec.com/docs/snyk-python-runtime-security)
+- [Python security agent for Docker](https://eyalsec.com/docs/python-docker-security)
+- [MCP server security for Python](https://eyalsec.com/docs/mcp-server-security-python)
+- [Trace an HTTP request to a SQL query in Python](https://eyalsec.com/docs/python-request-to-sql-data-flow)
 - [Python taint analysis tools](https://eyalsec.com/docs/python-taint-analysis-tools): static and dynamic.
 - [Python ADR and runtime security tools](https://eyalsec.com/docs/python-adr-runtime-security-tools)
 - [How to find and stop SQL injection in Python](https://eyalsec.com/docs/python-sql-injection)
