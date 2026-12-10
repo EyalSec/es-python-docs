@@ -1,6 +1,6 @@
 # FAQ
 
-Short answers to your questions, each with a link to the page that has the details.
+es-python is RASP and IAST for Python, made by EyalSec, and this page gives short answers to your questions about it, each with a link to the page that has the details.
 
 ## About EyalSec {#about}
 

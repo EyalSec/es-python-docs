@@ -1,6 +1,6 @@
 # Install es-python on a machine
 
-How to get an es-python machine's install command, run it on the host, what it installs and where, and what to do when an install does not finish.
+es-python is RASP and IAST for Python, installed on a Linux or Windows machine with one command from your dashboard. This page shows how to get a machine's install command, run it on the host, what it installs and where, and what to do when an install does not finish.
 
 ## Before you start {#before}
 

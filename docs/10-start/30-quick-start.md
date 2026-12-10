@@ -1,6 +1,6 @@
 # Quick start
 
-This page takes you from no account to your first event with es-python, in about ten minutes. Each step is short and links to the page that explains it in full.
+es-python is RASP and IAST for Python, and this page takes you from no account to your first event with it, in about ten minutes. Each step is short and links to the page that explains it in full.
 
 ## Before you start {#before}
 

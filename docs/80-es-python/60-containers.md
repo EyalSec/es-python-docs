@@ -1,6 +1,6 @@
 # Use es-python in a container
 
-How to build es-python into a container image with a Dockerfile, so that your program runs under es-python whenever the container starts, and what to keep in mind when many containers share one image.
+es-python is RASP and IAST for Python, and it runs wherever your program does, containers included. This page shows how to build es-python into a container image with a Dockerfile, so that your program runs under es-python whenever the container starts, and what to keep in mind when many containers share one image.
 
 ## The recipe {#dockerfile}
 

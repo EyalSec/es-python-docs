@@ -111,6 +111,17 @@ nav:
       - "Find exploitable bugs in legacy Python code": 88-python-security/994-exploitable-bugs-legacy-python.md
       - "Python dependency calls at runtime": 88-python-security/995-python-dependency-runtime-monitoring.md
       - "AppSec tools to find real Python vulnerabilities": 88-python-security/996-appsec-tools-python.md
+      - "RASP for Django: runtime protection": 88-python-security/9990-django-rasp.md
+      - "Flask runtime protection": 88-python-security/9991-flask-runtime-protection.md
+      - "FastAPI runtime security": 88-python-security/9992-fastapi-runtime-security.md
+      - "Detect attacks on Python apps in Kubernetes": 88-python-security/9993-kubernetes-python-attack-detection.md
+      - "Python 3.9 end of life: staying protected": 88-python-security/9994-python-39-end-of-life-security.md
+      - "Protect Django between a CVE and your upgrade": 88-python-security/9995-django-cve-mitigation.md
+      - "OWASP Top 10:2025 for Python": 88-python-security/9996-owasp-top-10-python.md
+      - "PCI DSS application security for Python": 88-python-security/9997-pci-dss-python.md
+      - "SOC 2 application security for Python": 88-python-security/9998-soc-2-python.md
+      - "Confirm a Bandit finding at runtime": 88-python-security/99990-confirm-bandit-findings.md
+      - "Confirm Semgrep and CodeQL findings at runtime": 88-python-security/99991-confirm-semgrep-codeql-findings.md
   - Running es-python:
       - "es-python compatibility": 80-es-python/15-es-python-compatibility.md
       - "Running es-python": 80-es-python/10-running-es-python.md

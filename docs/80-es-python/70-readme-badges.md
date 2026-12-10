@@ -1,6 +1,6 @@
 # README badges
 
-Two badges you can add to a project's README to show readers that it runs, or is tested, under es-python, with copy-paste snippets for Markdown, HTML and shields.io.
+es-python is RASP and IAST for Python, and two badges let a project's README show readers that it runs, or is tested, under es-python. This page has copy-paste snippets for Markdown, HTML and shields.io.
 
 ## Which badge fits {#which}
 

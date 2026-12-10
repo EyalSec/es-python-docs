@@ -1,6 +1,6 @@
 # On the machine
 
-What the es-python installer leaves on your computer besides the runtime: the on-machine manual, the build records, the eyalsec helper command, and a context file for AI coding assistants.
+es-python is RASP and IAST for Python, and its installer leaves more on your computer than the runtime: the on-machine manual, the build records, the eyalsec helper command, and a context file for AI coding assistants.
 
 ## The EyalSec home folder {#home}
 

@@ -1,6 +1,6 @@
 # How EyalSec works
 
-This page explains the four ideas behind es-python: untrusted data, sources, sinks and events. It also covers the two things EyalSec can do when it finds one, report it or block it.
+es-python is RASP and IAST for Python, and this page explains the four ideas behind it and es-python: untrusted data, sources, sinks and events. It also covers the two things EyalSec can do when it finds one, report it or block it.
 
 ![How EyalSec watches untrusted data flow from a source, through your code, to a risky sink, and splits into Report or Report and Raise.](../img/concept-flow.svg)
 

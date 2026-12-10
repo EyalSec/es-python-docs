@@ -1,6 +1,6 @@
 # es-python command line
 
-Every EyalSec option you can give es-python on the command line, and the environment variable that does the same thing, in one reference.
+es-python is RASP and IAST for Python that you run in place of `python`, and this page is its command-line reference: every EyalSec option you can give es-python, and the environment variable that does the same thing.
 
 ## How options and the dashboard combine {#precedence}
 

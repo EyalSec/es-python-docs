@@ -1,6 +1,6 @@
 # Packages and libraries
 
-How es-python finds your installed Python packages, how to install new ones, and which copy of a library your program imports when es-python bundles its own.
+es-python is RASP and IAST for Python that runs your code with the packages you already installed. This page explains how it finds your installed Python packages, how to install new ones, and which copy of a library your program imports when es-python bundles its own.
 
 ## Your packages are shared {#shared}
 
