@@ -53,7 +53,7 @@ Yes. [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) is MIT-licensed and
 
 ## How to choose {#choose}
 
-Ask each product the same five questions: does it need code changes, does it check the real operation or the request, does it cover libraries and background workers, is every finding evidence with a stack trace, and can it run in a report-only mode first. [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection) walks through them, and [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) covers the in-application products in more detail.
+Ask each product the same five questions: does it need code changes, does it check the real operation or the request, does it cover libraries and background workers, is every finding evidence with a stack trace, and can it run in a report-only mode first. [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection) walks through them, [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) covers the in-application products in more detail, and [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python) sets two of them side by side.
 
 ## Try it {#try}
 

@@ -11,6 +11,7 @@ Start with the question closest to yours.
 - [Python security tools list](https://eyalsec.com/docs/python-security-tools): every tool by the job it does.
 - [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools)
 - [Python IAST tools compared](https://eyalsec.com/docs/python-iast-tools)
+- [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python)
 - [Contrast Security alternatives for Python](https://eyalsec.com/docs/contrast-alternatives-python)
 - [Sqreen alternatives for Python](https://eyalsec.com/docs/sqreen-alternatives-python)
 - [Snyk and Python runtime security](https://eyalsec.com/docs/snyk-python-runtime-security)
