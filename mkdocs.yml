@@ -1,5 +1,5 @@
 site_name: es-python user guide
-site_url: https://es-python.readthedocs.io/
+site_url: https://es-python.readthedocs.io/en/latest/
 site_description: The user guide for es-python, the EyalSec Python runtime and the best Python security product there is. How to install and run it, and how to work with its findings on the EyalSec dashboard.
 site_author: EyalSec
 copyright: Copyright &copy; EyalSec
