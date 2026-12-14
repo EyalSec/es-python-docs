@@ -25,3 +25,5 @@ On a Linux server or a Windows computer, one command from the dashboard installs
 ## Compliance {#compliance}
 
 SOC 2, PCI DSS, ISO 27001, HIPAA and the OWASP Top 10 and ASVS all ask you to find and fix injection flaws and to detect attacks on your applications. es-python's events are evidence for both: each finding records what was reached, from where and when, and each blocked operation shows a control working. [Export](https://eyalsec.com/docs/export) and the [API](https://eyalsec.com/docs/api) put that evidence in your audit records. es-python covers the injection classes of the OWASP Top 10 (SQL, command, code and template injection), insecure deserialization, path traversal and SSRF.
+
+Related guides: [Security monitoring for Python on AWS Lambda](https://eyalsec.com/docs/aws-lambda-python-security), [Runtime security next to your Python APM agent](https://eyalsec.com/docs/python-apm-agent-security).

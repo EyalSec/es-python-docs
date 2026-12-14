@@ -21,3 +21,5 @@ A retrieval pipeline that reads documents from user-chosen paths, and an MCP ser
 ## Checking AI-generated Python code {#ai-code}
 
 Code from Copilot, ChatGPT, Claude or Cursor, and "vibe-coded" applications, should be judged by what it does when it runs. Run the application or its tests under es-python: every place where outside data reaches a dangerous operation is an event, whoever wrote the line. See [The problems es-python solves](https://eyalsec.com/docs/problems-we-solve#ai).
+
+Related guides: [LangChain human-in-the-loop and shell safety](https://eyalsec.com/docs/langchain-human-in-the-loop-security), [Using AI to find vulnerabilities in Python code](https://eyalsec.com/docs/ai-find-python-vulnerabilities), [AI code review, pentests and runtime proof](https://eyalsec.com/docs/ai-review-vs-pentest-vs-runtime).

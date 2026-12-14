@@ -45,3 +45,5 @@ Run the application under es-python and look for flows into the operation the CV
 ## More {#more}
 
 Every guide in this section: [Python security guides](https://eyalsec.com/docs/python-security-guides).
+
+Related guides: [AI code review, pentests and runtime proof](https://eyalsec.com/docs/ai-review-vs-pentest-vs-runtime), [Static analysis in Python and runtime proof](https://eyalsec.com/docs/static-analysis-python-limits).

@@ -35,3 +35,5 @@ In **Report** mode es-python records what it sees and your program behaves exact
 ## Getting started {#start}
 
 Install es-python on a Linux server or Windows computer with the one command the dashboard gives you, run your application under it, and your first events arrive within seconds. The first month is free and needs no card. See the [Quick start](https://eyalsec.com/docs/quick-start).
+
+Related guides: [Python code obfuscation tools compared](https://eyalsec.com/docs/python-obfuscation-tools).
