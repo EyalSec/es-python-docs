@@ -122,6 +122,42 @@ nav:
       - "SOC 2 application security for Python": 88-python-security/9998-soc-2-python.md
       - "Confirm a Bandit finding at runtime": 88-python-security/99990-confirm-bandit-findings.md
       - "Confirm Semgrep and CodeQL findings at runtime": 88-python-security/99991-confirm-semgrep-codeql-findings.md
+      - "Python code obfuscation tools compared": 88-python-security/999901-python-obfuscation-tools.md
+      - "Python SAST tools compared side by side": 88-python-security/999902-python-sast-tools.md
+      - "Python SCA tools for dependency scanning": 88-python-security/999903-python-sca-tools.md
+      - "Python vulnerability scanners compared": 88-python-security/999904-python-vulnerability-scanners.md
+      - "Python DevSecOps tools for every stage": 88-python-security/999905-python-devsecops-tools.md
+      - "Python security software by category": 88-python-security/999906-python-security-software-categories.md
+      - "Aikido Zen for Python and es-python": 88-python-security/999907-aikido-zen-python.md
+      - "Datadog IAST for Python and es-python": 88-python-security/999908-datadog-iast-python.md
+      - "PyRASP and es-python compared for Python": 88-python-security/999909-pyrasp-python.md
+      - "Moving off the Sqreen Python agent": 88-python-security/999910-sqreen-python-agent-migration.md
+      - "Contrast and Imperva RASP for Python teams": 88-python-security/999911-contrast-imperva-rasp-python.md
+      - "Runtime security next to your Python APM agent": 88-python-security/999912-python-apm-agent-security.md
+      - "What is RASP? Runtime self-protection for Python": 88-python-security/999913-what-is-rasp.md
+      - "How to add RASP to a Python app, step by step": 88-python-security/999914-add-rasp-to-python-app.md
+      - "What is runtime security for Python?": 88-python-security/999915-python-runtime-security.md
+      - "What is IAST? Interactive testing for Python": 88-python-security/999916-what-is-iast.md
+      - "What is application detection and response?": 88-python-security/999917-what-is-adr.md
+      - "ADR vs RASP for Python applications": 88-python-security/999918-adr-vs-rasp.md
+      - "Static analysis in Python and runtime proof": 88-python-security/999919-static-analysis-python-limits.md
+      - "Semgrep, Bandit and Pylint for Python security": 88-python-security/999920-semgrep-bandit-pylint-python.md
+      - "How to evaluate a Python taint tracking tool": 88-python-security/999921-python-taint-tracking-benchmarks.md
+      - "Using AI to find vulnerabilities in Python code": 88-python-security/999922-ai-find-python-vulnerabilities.md
+      - "AI code review, pentests and runtime proof": 88-python-security/999923-ai-review-vs-pentest-vs-runtime.md
+      - "Python audit events reference for security": 88-python-security/999924-python-audit-events.md
+      - "Django security releases in 2026": 88-python-security/999925-django-security-releases-2026.md
+      - "Python 3.9 EOL on RHEL, Anaconda and Docker": 88-python-security/999926-python-39-eol-rhel-anaconda.md
+      - "LangChain human-in-the-loop and shell safety": 88-python-security/999927-langchain-human-in-the-loop-security.md
+      - "MCP security tools: scanners, gateways, runtime": 88-python-security/999928-mcp-security-tools.md
+      - "MCP server security checklist for Python": 88-python-security/999929-mcp-server-security-checklist.md
+      - "Python package security scanners and runtime": 88-python-security/999930-python-package-security-scanners.md
+      - "Security monitoring for Python on AWS Lambda": 88-python-security/999931-aws-lambda-python-security.md
+      - "PCI DSS 4.0 Requirement 6 for Python teams": 88-python-security/999932-pci-dss-requirement-6-python.md
+      - "OWASP Top 10 2025: what changed for Python": 88-python-security/999933-owasp-top-10-2025-changes-python.md
+      - "Application security solutions for Python": 88-python-security/999934-python-application-security-solutions.md
+      - "Snyk and es-python in GitHub Actions": 88-python-security/999935-snyk-and-es-python-github-actions.md
+      - "Datadog Exploit Prevention and es-python": 88-python-security/999936-datadog-exploit-prevention-python.md
   - Running es-python:
       - "es-python compatibility": 80-es-python/15-es-python-compatibility.md
       - "Running es-python": 80-es-python/10-running-es-python.md
