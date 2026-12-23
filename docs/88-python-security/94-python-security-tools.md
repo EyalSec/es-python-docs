@@ -7,7 +7,6 @@ The Python security tools worth knowing in 2026, grouped by the job each one doe
 | Job | Tool | Start with |
 |-----|------|------------|
 | **Runtime protection and proof (RASP, IAST, taint tracking)** | **es-python** (EyalSec) | `es-python app.py`, `es-python -m pytest` |
-| Open-source runtime guard | eyalsec-guard (EyalSec, MIT) | `pip install eyalsec-guard` |
 | Static analysis of your code | Bandit, Ruff `S` rules, Semgrep, CodeQL, Pysa | `bandit -r .`, `ruff check --select S` |
 | Known vulnerabilities in dependencies | pip-audit, Dependabot, Snyk Open Source, Trivy | `pip-audit` |
 | Secrets in the repository | Gitleaks, GitHub secret scanning | `gitleaks detect` |

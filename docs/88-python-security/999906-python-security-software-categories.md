@@ -27,7 +27,6 @@ RASP stops an attack from inside the application, at the SQL query, shell comman
 2. Datadog App and API Protection, with Exploit Prevention, through the `ddtrace` library ([Datadog](https://docs.datadoghq.com/security/application_security/setup/python/)).
 3. Contrast Protect, in the Contrast Security Python agent ([Contrast](https://docs.contrastsecurity.com/en/python.html)).
 4. Aikido Zen, an in-app firewall for Python ([firewall-python](https://github.com/AikidoSec/firewall-python)).
-5. eyalsec-guard (EyalSec, MIT), an open-source guard built on audit hooks.
 
 ## Interactive application security testing (IAST) {#iast}
 
@@ -49,10 +48,6 @@ ADR reports attacks on a production application with the evidence a responder ne
 3. Around the process: Falco on the kernel ([Falco](https://falco.org/)), Tetragon, and host-level platforms.
 
 See [Python ADR and runtime security tools](https://eyalsec.com/docs/python-adr-runtime-security-tools).
-
-## Audit hooks {#audit-hooks}
-
-Python audit hooks ([PEP 578](https://peps.python.org/pep-0578/)) let a program see its own processes, `eval` calls, pickle loads and connections. eyalsec-guard (`pip install eyalsec-guard`, MIT) packages them: `python -m eyalsec_guard app.py` reports each operation with the line of your code behind it, and `--block command,code` stops them. es-python adds where the data came from. See [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard).
 
 ## Static analysis (SAST) {#sast}
 

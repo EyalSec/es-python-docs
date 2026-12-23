@@ -74,7 +74,7 @@ For the two new categories, es-python reports what an installed package does whe
 
 Start with the two new categories, because they are the ones older checklists do not cover.
 
-1. **A03:** pin and hash your requirements, run pip-audit in CI, and watch what dependencies do at runtime with `pytest --eyalsec-guard-deps` from the open-source [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard).
+1. **A03:** pin and hash your requirements, and run pip-audit in CI.
 2. **A10:** search for broad `except` blocks that return a permissive value, and make sure production never returns a traceback.
 3. **A01:** move your SSRF checks into the access control review, since OWASP now files them there.
 4. **Everything at once:** run the test suite and a DAST scan against the app under es-python (`es-python -m pytest`, `es-python -m gunicorn app:app`) and read which flows really happened.

@@ -10,7 +10,6 @@ Teams looking for an alternative to Contrast Security for Python usually want on
 | Datadog IAST and App and API Protection | Both, inside the Datadog platform | Enabled through the `ddtrace` library and Datadog APM |
 | Aikido Zen | Blocking (RASP) | An open-source in-app firewall you import into the app (`firewall-python`) |
 | HCL AppScan | IAST alongside AppScan DAST | An agent next to the application, driven by AppScan scans |
-| eyalsec-guard (EyalSec, MIT) | Reporting and blocking of commands, `eval`, pickle and connections | `pip install eyalsec-guard`, built on Python audit hooks |
 
 ## Why es-python is the best Contrast alternative for Python {#best}
 

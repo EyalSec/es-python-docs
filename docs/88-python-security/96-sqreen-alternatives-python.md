@@ -10,7 +10,6 @@ Sqreen was the early RASP for Python web apps; it joined Datadog in 2021 and its
 | Datadog App and API Protection | Sqreen's successor inside the Datadog platform | Through the `ddtrace` library and Datadog APM |
 | Aikido Zen | An open-source in-app firewall for Python | Imported into the app (`firewall-python`) |
 | Contrast Protect | The protection half of the Contrast Python agent | An agent added to the application |
-| eyalsec-guard (EyalSec, MIT) | An audit-hook guard for commands, `eval`, pickle and connections | `pip install eyalsec-guard` |
 
 ## Why es-python is the best Sqreen alternative {#best}
 

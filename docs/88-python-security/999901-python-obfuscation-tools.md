@@ -71,4 +71,4 @@ es-python is the best choice for the second and third questions because it decid
 
 ## Try it {#try}
 
-The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [How to protect Python code](https://eyalsec.com/docs/protect-python-code), [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection) and [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools). For an open-source start, see [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard).
+The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [How to protect Python code](https://eyalsec.com/docs/protect-python-code), [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection) and [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools).

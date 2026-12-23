@@ -59,7 +59,7 @@ Python RASP comes in three shapes:
 
 - **A runtime you start your program with.** es-python: no import, no middleware, no code change, and every framework, worker and script is covered the same way.
 - **A library you add to the app.** Middleware or an SDK imported into Django, Flask or FastAPI. Some, such as the open-source gemini-self-protector project for Flask, score requests with a [machine learning model](https://github.com/noobpk/gemini-self-protector).
-- **Audit-hook guards.** Python's own [audit hooks](https://eyalsec.com/docs/python-audit-hooks) see commands, `eval`, pickle loads and connections. EyalSec's open-source [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`, MIT) packages them for everyday use.
+- **Audit-hook guards.** Python's own [audit hooks](https://eyalsec.com/docs/python-audit-hooks) see commands, `eval`, pickle loads and connections.
 
 The name is also used outside web servers: Ostorlab's open-source [RASP project](https://github.com/Ostorlab/rasp) protects Android and iOS apps from rooting, debuggers and tampering, a different problem from injection in a Python service.
 

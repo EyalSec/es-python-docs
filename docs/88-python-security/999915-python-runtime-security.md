@@ -50,12 +50,12 @@ Runtime security for Python works in three layers, and each sees something the o
 
 **Inside the process: application-level runtime security.** RASP, IAST and application detection and response (ADR) work from inside the application, where the data is. This is where es-python sits. It sees which request parameter became the command, and it can stop the command before the shell starts. See [What is RASP?](https://eyalsec.com/docs/what-is-rasp).
 
-**Python's own audit hooks.** Since Python 3.8, `sys.addaudithook` ([PEP 578](https://peps.python.org/pep-0578/)) lets a program see its own commands, `eval` calls, pickle loads and connections, and raise to stop them. An audit hook sees the operation, not where the data came from. EyalSec's open-source [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) (`pip install eyalsec-guard`, MIT) packages audit hooks for everyday use. See [Python audit hooks for security](https://eyalsec.com/docs/python-audit-hooks).
+**Python's own audit hooks.** Since Python 3.8, `sys.addaudithook` ([PEP 578](https://peps.python.org/pep-0578/)) lets a program see its own commands, `eval` calls, pickle loads and connections, and raise to stop them. An audit hook sees the operation, not where the data came from. See [Python audit hooks for security](https://eyalsec.com/docs/python-audit-hooks).
 
 | Layer | Sees the operation | Sees where the data came from | Can stop it before it runs |
 |-------|--------------------|-------------------------------|----------------------------|
 | Kernel and container tools | Yes, as system calls | No | Depends on the tool |
-| Audit hooks (eyalsec-guard) | Yes | No | Yes |
+| Audit hooks | Yes | No | Yes |
 | **es-python** | Yes | Yes, with the value and the call path | Yes, with a Raise rule |
 
 ## Where does runtime security run? {#where}

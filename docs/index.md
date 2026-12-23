@@ -21,6 +21,12 @@ This guide covers es-python from your first install to working through its findi
 - [Rules](40-detection/40-rules.md) and [Report and Raise](40-detection/50-report-and-raise.md).
 - The [API](90-api/10-api.md), for scripts and your own tools.
 
+## Comparisons and evidence {#compare}
+
+- [Python RASP comparison 2026](python-rasp-comparison-2026.md): Aikido Zen, Datadog App and API Protection, Contrast Protect, PyRASP and es-python, side by side.
+- [Best Python security tools in 2026](best-python-security-tools-2026.md): one tool per job, with the command to start with.
+- [Evidence you can check](evidence.md): Django's security releases credit EyalSec, with the links.
+
 ## Getting help {#help}
 
 Questions about your account go to [support@eyalsec.com](mailto:support@eyalsec.com); see [Getting help](95-help/40-help.md). To have a plan sized for your team, [book a live demo](https://eyalsec.com/contact).

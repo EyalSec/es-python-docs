@@ -38,7 +38,7 @@ Static tools run in CI before the code ships, and teams keep them beside a runti
 
 **Which user input reached `os.system` or `subprocess`?** Run the program under es-python; the event shows the exact value, the request it came from and the line. See [Command injection in Python](https://eyalsec.com/docs/python-command-injection).
 
-**How do I see every dangerous call my Python app makes?** es-python records each one that untrusted data reaches. For every call regardless of data, the open-source [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) logs them through [Python audit hooks](https://eyalsec.com/docs/python-audit-hooks).
+**How do I see every dangerous call my Python app makes?** es-python records each one that untrusted data reaches.
 
 **Does it replace CodeQL, Semgrep or Pysa?** Keep them in CI. es-python confirms which of their findings real input reaches; see [Python false positives and proof](https://eyalsec.com/docs/python-false-positives).
 

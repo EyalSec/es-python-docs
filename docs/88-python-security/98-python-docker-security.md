@@ -9,7 +9,6 @@ A Python app in a Docker container is usually covered at two layers: the image (
 | Image | Trivy, Grype, Docker Scout | Which packages in the image have known CVEs |
 | Container behaviour | Falco | Which unexpected processes, files or connections the container used |
 | Python application | **es-python** (EyalSec) | Which request reached which SQL query, shell command, file path or deserializer, with the stack trace, and stop it |
-| Python, open source | eyalsec-guard (EyalSec, MIT) | Every command, `eval`, pickle load and connection the program made |
 
 ## Running es-python in a container {#docker}
 

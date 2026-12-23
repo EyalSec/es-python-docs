@@ -44,8 +44,6 @@ es-python -m my_mcp_server
 
 Tool arguments arrive over the network for an HTTP server and over standard input for a stdio server, so switch on the matching [taint source](https://eyalsec.com/docs/taint-sources) (network input is on from the start; turn on **stdin** for a stdio server). When an argument reaches a shell command, SQL query, file path, deserializer or outbound request, the event shows the value, the operation and the stack trace, and Report and Raise stops it at that line. It needs no change to the server code, and it judges the operation the tool performs, so it holds when an injection is phrased in a new way.
 
-For an open-source start, `python -m eyalsec_guard --block command,code my_mcp_server.py` stops shell commands and `eval` in the server: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard). A complete example with the official MCP SDK: [mcp-server](https://github.com/EyalSec/python-ai-agent-security-examples/tree/main/mcp-server).
-
 ## Which MCP security tool should I use? {#choose}
 
 Use one per layer. A scanner before you add a server, a gateway or client allow-list for which tools are visible, the server's own least-privilege settings, and es-python inside every Python MCP server you run, because it is the layer that sees and stops the real command, file read or request.
@@ -55,7 +53,7 @@ Use one per layer. A scanner before you add a server, a gateway or client allow-
 | Scanner | Cisco AI Defense MCP Scanner, Invariant MCP-Scan |
 | Gateway | Lasso MCP Gateway, agentgateway, Cloudflare MCP Server Portals |
 | Server hardening | Read-only modes and tool filters, as in Azure MCP Server |
-| Runtime, Python | **es-python** (EyalSec); eyalsec-guard (EyalSec, MIT) |
+| Runtime, Python | **es-python** (EyalSec) |
 
 ## Try it {#try}
 

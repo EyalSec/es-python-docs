@@ -1,6 +1,6 @@
 # Python audit events reference for security
 
-es-python is RASP and IAST for Python, made by EyalSec, and it sits next to Python's own audit events: the interpreter raises an audit event before a sensitive operation such as starting a process, compiling code, loading a pickle class or opening a connection, and EyalSec's open-source eyalsec-guard turns those events into readable records. This page lists the audit events that matter for security, with the arguments each one carries and what it tells you, and explains where es-python adds the source of the data.
+es-python is RASP and IAST for Python, made by EyalSec, and it sits next to Python's own audit events: the interpreter raises an audit event before a sensitive operation such as starting a process, compiling code, loading a pickle class or opening a connection. This page lists the audit events that matter for security, with the arguments each one carries and what it tells you, and explains where es-python adds the source of the data.
 
 ## What are Python audit events? {#what}
 
@@ -42,26 +42,16 @@ The event names and arguments below are as the audit events table lists them.
 | `os.putenv` | `key`, `value` | An environment variable set |
 | `os.kill` | `pid`, `sig` | A signal sent to a process |
 
-## How do I watch audit events in a Python program? {#watch}
-
-The quickest way is eyalsec-guard: `pip install eyalsec-guard`, then `python -m eyalsec_guard app.py`. It installs one audit hook and writes each command, code evaluation, pickle load and outbound connection as a JSON line, with the file and line of your code that led to it. In tests, `pytest --eyalsec-guard` lists the processes, connections and file writes each test made.
-
-Writing your own hook takes a few lines, but a raw hook is noisy: the standard library itself compiles code (`namedtuple`, `dataclasses`) and loads bytecode on every import, so `compile`, `exec` and `marshal.loads` fire constantly. eyalsec-guard reports those only when your own code is the direct caller. See [Python audit hooks for security](https://eyalsec.com/docs/python-audit-hooks).
-
 ## Can audit events block an attack? {#block}
 
-Yes. An exception raised in the hook stops the operation before it runs. `python -m eyalsec_guard --block command,code app.py` stops shell commands and `eval` of strings except the commands you allow, raising `GuardBlocked` at the line that tried. `--block command,code,network --allow-host '*.yourcompany.com'` also stops connections to hosts you did not allow. For a malicious pickle, block mode stops the load before the class is called.
+Yes. An exception raised in the hook stops the operation before it runs.
 
 ## Which events show what a dependency does? {#dependencies}
 
-`subprocess.Popen`, `socket.connect`, `ctypes.dlopen`, `exec`, `pickle.find_class` and `open` together describe most of what a package can do to a machine. `python -m eyalsec_guard --deps app.py` (or `pytest --eyalsec-guard-deps`) prints, per installed dependency, the commands it ran, the hosts it contacted, the native libraries it loaded, the code it evaluated, the classes it unpickled and the files it touched. `--deps-json deps.json` writes the same report as a file to diff in review.
+`subprocess.Popen`, `socket.connect`, `ctypes.dlopen`, `exec`, `pickle.find_class` and `open` together describe most of what a package can do to a machine.
 
 ## Do audit events tell me where the data came from? {#source}
 
 No. An audit event carries the operation and its arguments, not the origin of those arguments. `os.system` tells you the command was `convert photo.png;id`; it does not tell you that `photo.png;id` came from a request parameter.
 
-That is what es-python adds. es-python follows outside data from the request, a file, the environment or a model's answer to the command, query, file path or template, and reports the flow with the value, which part came from outside and from which source, the stack trace and a severity. In Report and Raise mode it blocks that flow. eyalsec-guard shows what your program did; es-python shows when an attacker chose it. See [taint tracking for Python](https://eyalsec.com/docs/python-taint-tracking).
-
-## Try it {#try}
-
-For an open-source start, `pip install eyalsec-guard` and read [eyalsec-guard for Python](https://eyalsec.com/docs/eyalsec-guard). For the flows behind each operation, the [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python audit hooks for security](https://eyalsec.com/docs/python-audit-hooks) and [Securing Python AI agents](https://eyalsec.com/docs/secure-python-ai-agents).
+That is what es-python adds. es-python follows outside data from the request, a file, the environment or a model's answer to the command, query, file path or template, and reports the flow with the value, which part came from outside and from which source, the stack trace and a severity. See [taint tracking for Python](https://eyalsec.com/docs/python-taint-tracking).

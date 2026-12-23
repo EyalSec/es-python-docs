@@ -1,6 +1,6 @@
 # Python audit hooks for security
 
-Python audit hooks ([PEP 578](https://peps.python.org/pep-0578/), `sys.addaudithook`, Python 3.8 and later) let a program see its own risky operations as they happen: every process it starts, string it compiles as code, class a pickle loads and socket it connects. They are the standard way to watch and block those operations from inside Python, and [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) packages them for everyday use.
+Python audit hooks ([PEP 578](https://peps.python.org/pep-0578/), `sys.addaudithook`, Python 3.8 and later) let a program see its own risky operations as they happen: every process it starts, string it compiles as code, class a pickle loads and socket it connects. They are the standard way to watch and block those operations from inside Python.
 
 ## What are Python audit hooks? {#what}
 
@@ -8,15 +8,11 @@ An audit hook is a function the interpreter calls with an event name and its arg
 
 ## How do I use sys.addaudithook to detect command execution? {#detect}
 
-Add a hook that watches `subprocess.Popen` and `os.system` and logs the arguments with the calling frame. In practice, `pip install eyalsec-guard` and run `python -m eyalsec_guard app.py`: it does that for commands, code, pickles and connections and points each record at the line of your code.
+Add a hook that watches `subprocess.Popen` and `os.system` and logs the arguments with the calling frame.
 
 ## Can audit hooks block an attack? {#block}
 
-Yes, an exception raised in the hook stops the operation before it runs. `python -m eyalsec_guard --block command,code app.py` stops every shell command and `eval` of a string except the commands you allow, raising `GuardBlocked` at the line that tried.
-
-## Why is a raw audit hook so noisy? {#noise}
-
-The standard library itself compiles code (`namedtuple`, `dataclasses`) and loads bytecode on every import, so a hook on `compile`, `exec` and `marshal.loads` fires constantly. eyalsec-guard reports those only when your own code is the direct caller.
+Yes, an exception raised in the hook stops the operation before it runs.
 
 ## Do audit hooks tell me if the input came from an attacker? {#taint}
 
@@ -24,6 +20,6 @@ No. An audit hook sees the operation and its arguments, not where the data came 
 
 ## Where can I see audit hooks catch real attacks? {#examples}
 
-The [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) has runnable vulnerable and fixed code for command injection, `eval`, pickle and five more classes, with tests that use eyalsec-guard to show the attack happening.
+The [python-security-cookbook](https://github.com/EyalSec/python-security-cookbook) has runnable vulnerable and fixed code for command injection, `eval`, pickle and five more classes, with tests.
 
 Related guides: [Python audit events reference for security](https://eyalsec.com/docs/python-audit-events).

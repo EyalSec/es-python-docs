@@ -12,7 +12,7 @@ They answer four different questions: does an installed version have a known vul
 | Malicious or suspicious package code | GuardDog, Socket |
 | Supply chain and reputation risk | depenemy, Socket, package-doctor |
 | Dangerous code paths in source you review | Codexray, rce-path |
-| What each dependency did when it ran | **es-python** (EyalSec), eyalsec-guard `--deps` (EyalSec, MIT) |
+| What each dependency did when it ran | **es-python** (EyalSec) |
 
 ## Which tools scan PyPI packages for vulnerabilities? {#vulns}
 
@@ -36,18 +36,6 @@ They answer four different questions: does an installed version have a known vul
 
 These tools are a good fit for reviewing a package's source before you adopt it.
 
-## How do I see what a Python dependency actually does at runtime? {#runtime}
-
-Run your program or its tests with eyalsec-guard's `--deps` option: at exit it prints one block per installed dependency with the commands it ran, the hosts it contacted, the native libraries it loaded, the code it evaluated, the classes it unpickled and the files it touched.
-
-```bash
-pip install eyalsec-guard
-python -m eyalsec_guard --deps app.py
-pytest --eyalsec-guard-deps
-```
-
-`--deps-json` writes the same report as a file, so a pull request that bumps a dependency can show a diff of what it does. To stop a package as it acts, `python -m eyalsec_guard --block command,code,network --allow-host '*.yourcompany.com' app.py` reports each attempt and refuses it. See [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard#deps).
-
 ## Why add es-python to a package scanner? {#es-python}
 
 A scanner reads a package; es-python watches it inside your application, with your data. Start the application or `es-python -m pytest` and every dependency call that carries outside data into a shell command, SQL query, file path, deserializer or outbound connection becomes an event, with the package's file and line in the stack trace. In Report and Raise mode the operation is stopped at that line, which also covers a flaw nobody has published yet.
@@ -56,10 +44,10 @@ A scanner reads a package; es-python watches it inside your application, with yo
 |-------|--------------|-------|
 | Before install | On the package or lockfile | pip-audit, GuardDog, Socket, depenemy, package-doctor, PatchSight |
 | In review | On source | Codexray, rce-path |
-| In tests and production | In the running process | **es-python** (EyalSec); eyalsec-guard (EyalSec, MIT) |
+| In tests and production | In the running process | **es-python** (EyalSec) |
 
 Keep the scanners in CI and add es-python where the code runs. [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring) and [Supply chain and security testing](https://eyalsec.com/docs/python-supply-chain-testing) go further.
 
 ## Try it {#try}
 
-The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring), [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime) and [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard).
+The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python dependency calls at runtime](https://eyalsec.com/docs/python-dependency-runtime-monitoring) and [Python supply chain at runtime](https://eyalsec.com/docs/python-supply-chain-runtime).

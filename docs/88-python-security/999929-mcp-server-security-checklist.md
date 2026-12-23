@@ -83,7 +83,7 @@ Start it with `es-python` instead of `python`. The checks above are your own cod
 es-python -m my_mcp_server
 ```
 
-Network input is a [taint source](https://eyalsec.com/docs/taint-sources) from the start; turn on **stdin** for a stdio server. The [Block LLM and AI agent abuse](https://eyalsec.com/docs/rule-templates#block-llm) template adds the Raise rules in one step. For an open-source start, `python -m eyalsec_guard --block command,code my_mcp_server.py` stops shell commands and `eval`: [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard).
+Network input is a [taint source](https://eyalsec.com/docs/taint-sources) from the start; turn on **stdin** for a stdio server. The [Block LLM and AI agent abuse](https://eyalsec.com/docs/rule-templates#block-llm) template adds the Raise rules in one step.
 
 ## Try it {#try}
 

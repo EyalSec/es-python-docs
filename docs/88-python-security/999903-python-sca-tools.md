@@ -47,10 +47,6 @@ An allow-list outbound policy and Raise rules on commands and code evaluation st
 
 es-python gives you evidence either way. A flow of untrusted data into the vulnerable operation of a library is evidence the advisory matters for your application. No flow on your traffic and tests is evidence it is not reached there. That helps you order the upgrade list an SCA tool produces: fix the reachable ones first. See [Which Python findings are real](https://eyalsec.com/docs/python-false-positives#cve).
 
-## What is a free way to see what each dependency did? {#free}
-
-eyalsec-guard, EyalSec's open-source (MIT) guard. `python -m eyalsec_guard --deps app.py` prints, at exit, one block per installed dependency with the commands it ran, the hosts it contacted, the native libraries it loaded, the code it evaluated, the classes it unpickled and the files it touched. `pytest --eyalsec-guard-deps` does the same for a test run, and `--deps-json deps.json` writes a file you can diff in review. See [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard#deps).
-
 ## A pipeline that covers versions and behaviour {#pipeline}
 
 ```bash

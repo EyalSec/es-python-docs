@@ -17,7 +17,6 @@ Real-time protection (also written real time protection, runtime protection or R
 | Contrast Protect | Inside the application, through the Contrast Python agent | Its documentation lists request inspection and operations such as database queries and file writes |
 | Aikido Zen | Inside the application, as an open-source in-app firewall (`firewall-python`) | Its documentation lists SQL and NoSQL injection, command injection, path traversal and SSRF |
 | PyRASP | Inside Flask, FastAPI and Django, as an open-source library | Request-level checks |
-| eyalsec-guard (EyalSec, MIT) | Inside any Python program: `pip install eyalsec-guard` | Reports or blocks shell commands, `eval` and `exec`, pickle loads, outbound connections and file writes you did not allow |
 | A WAF such as AWS WAF or Cloudflare | In front of the application | Filters the HTTP request before it reaches Python |
 | Falco, Tetragon | On the host or the cluster | Alerts on process, file and network activity of the container |
 
@@ -46,10 +45,6 @@ Request data is followed into SQL, shell commands, file paths, deserializers, te
 ## Does real-time protection for Python need code changes? {#code-changes}
 
 Not with es-python. You change the command that starts the program and nothing else, so the same protection covers a web application, a worker and a script. [Running es-python](https://eyalsec.com/docs/running-es-python) shows the commands.
-
-## Is there open-source real-time protection for Python? {#open-source}
-
-Yes. [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) is MIT-licensed and installs with `pip install eyalsec-guard`. It reports or blocks shell commands, `eval`, pickle loads and outbound connections in a running Python program, with the line of code that did it. es-python adds the data flow: which outside value reached the operation, and through which calls.
 
 ## How to choose {#choose}
 

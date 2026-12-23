@@ -51,4 +51,4 @@ Yes. Start the agent or the MCP server with `es-python agent.py`. A model's answ
 
 ## Try it {#try}
 
-The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools), [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection) and [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard), EyalSec's open-source guard (MIT).
+The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) and [Runtime protection for Python](https://eyalsec.com/docs/python-runtime-protection).

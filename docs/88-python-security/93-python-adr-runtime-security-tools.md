@@ -12,7 +12,6 @@ These tools see what the Python code does with the data it received.
 | Datadog App and API Protection | Enabled through the `ddtrace` library; Django, Flask and FastAPI |
 | Contrast ADR and Contrast Protect | The Contrast Security Python agent; Django, Flask and FastAPI |
 | Aikido Zen | An open-source in-app firewall for Python web frameworks |
-| eyalsec-guard (EyalSec, MIT) | Open-source audit-hook guard: `pip install eyalsec-guard` |
 | Python audit hooks (`sys.addaudithook`, PEP 578) | The standard-library mechanism for observing commands, `eval`, imports and connections |
 
 ## Around the application {#around}

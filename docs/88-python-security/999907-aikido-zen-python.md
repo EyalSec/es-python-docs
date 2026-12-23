@@ -50,4 +50,4 @@ Yes. [Web protection](https://eyalsec.com/docs/web-protection) adds rate limits 
 
 ## Try it {#try}
 
-The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools), [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python) and [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard), EyalSec's open-source guard.
+The [Quick start](https://eyalsec.com/docs/quick-start) installs es-python with one command, and the first month is free. See also [Python RASP tools compared](https://eyalsec.com/docs/python-rasp-tools) and [Datadog App and API Protection and es-python](https://eyalsec.com/docs/datadog-app-api-protection-python).

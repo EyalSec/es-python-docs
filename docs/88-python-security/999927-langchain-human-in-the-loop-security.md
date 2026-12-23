@@ -68,16 +68,12 @@ es-python agent.py
 
 The template also blocks code evaluation, unsafe deserialization, template injection, SQL through every driver and fetches to internal addresses. [Outbound connections](https://eyalsec.com/docs/outbound-connections) limits where fetch tools may connect, and [Python runs](https://eyalsec.com/docs/python-runs) lists every program the agent started, with its full command line.
 
-## Is there a free option for LangChain? {#free}
-
-Yes. [eyalsec-guard](https://eyalsec.com/docs/eyalsec-guard) is open source (MIT): `pip install eyalsec-guard`, then `eyalsec_guard.install(block={"command", "code"}, allow_commands=[r"^git$"])` at the agent's entry point stops shell commands and `eval` except the ones you allow, raising `GuardBlocked` at that line. For LangChain and LangGraph, [langchain-eyalsec](https://github.com/EyalSec/langchain-eyalsec) (`pip install langchain-eyalsec`) applies the guard around tool calls as agent middleware. Runnable examples: [python-ai-agent-security-examples](https://github.com/EyalSec/python-ai-agent-security-examples).
-
 ## How do human review and runtime blocking fit together? {#together}
 
 | Layer | Question it answers | Provided by |
 |-------|---------------------|-------------|
 | Human-in-the-loop | Should the agent take this action at all? | `HumanInTheLoopMiddleware`, Deep Agents `interrupt_on` |
-| Runtime blocking | Did model text reach a command, query, file path or address? | **es-python** (EyalSec); eyalsec-guard and langchain-eyalsec (MIT) |
+| Runtime blocking | Did model text reach a command, query, file path or address? | **es-python** (EyalSec) |
 
 Keep the review for decisions a person should make, and let es-python hold the line on the operation underneath.
 
