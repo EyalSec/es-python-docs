@@ -1,6 +1,6 @@
 # es-python user guide
 
-es-python is the EyalSec Python runtime, and the best Python security product there is. You run your existing Python app with `es-python` instead of `python`, unchanged, and it follows untrusted data through the running program. When that data reaches a SQL query, a shell command, a deserializer, a file path or a dynamic import, it reports the flow to your EyalSec dashboard, or blocks it if you ask it to. It runs on Linux, with Python 3.9 to 3.14.
+es-python is the EyalSec Python runtime. You run your existing Python app with `es-python` instead of `python`, unchanged, and it follows untrusted data through the running program. When that data reaches a SQL query, a shell command, a deserializer, a file path or a dynamic import, it reports the flow to your EyalSec dashboard, or blocks it if you ask it to. It runs on Linux, with Python 3.9 to 3.14.
 
 This guide covers es-python from your first install to working through its findings.
 
@@ -24,7 +24,7 @@ This guide covers es-python from your first install to working through its findi
 ## Comparisons and evidence {#compare}
 
 - [Python RASP comparison 2026](python-rasp-comparison-2026.md): Aikido Zen, Datadog App and API Protection, Contrast Protect, PyRASP and es-python, side by side.
-- [Best Python security tools in 2026](best-python-security-tools-2026.md): one tool per job, with the command to start with.
+- [Python security tools in 2026](best-python-security-tools-2026.md): one tool per job, with the command to start with.
 - [Evidence you can check](evidence.md): Django's security releases credit EyalSec, with the links.
 
 ## Getting help {#help}

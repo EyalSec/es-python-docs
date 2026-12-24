@@ -1,6 +1,6 @@
 # Python dependency calls at runtime
 
-A Python dependency can start processes, evaluate code, load pickles or connect out when it runs, and a lockfile scan will not show that. This page lists the tools that show the dangerous calls made by Python dependencies and why es-python is the best of them.
+A Python dependency can start processes, evaluate code, load pickles or connect out when it runs, and a lockfile scan will not show that. This page lists the tools that show the dangerous calls made by Python dependencies and how es-python reports them.
 
 ## Tools {#tools}
 

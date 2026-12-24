@@ -31,5 +31,5 @@ Both CVEs are SQL injection. es-python follows untrusted data through a running 
 ## Related guides {#related}
 
 - [Python RASP comparison 2026](python-rasp-comparison-2026.md)
-- [Best Python security tools in 2026](best-python-security-tools-2026.md)
+- [Python security tools in 2026](best-python-security-tools-2026.md)
 - [Python security tools list](https://eyalsec.com/docs/python-security-tools) and the full [EyalSec guide](https://eyalsec.com/docs)

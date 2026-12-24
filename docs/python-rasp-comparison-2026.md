@@ -83,7 +83,7 @@ In es-python, a parameterized query does not fire, because the check runs on the
 
 ## Where es-python fits
 
-We build es-python to be the best Python security product, and this is the case for it: one start command for web apps, workers and scripts, the data followed all the way to the operation, and evidence on each event. Report mode changes nothing in your program, so you can check that on your own service first.
+This is the case for es-python: one start command for web apps, workers and scripts, the data followed all the way to the operation, and evidence on each event. Report mode changes nothing in your program, so you can check that on your own service first.
 
 ## Sources, checked 22 December 2026
 
@@ -97,6 +97,6 @@ Is something here out of date? Write to [support@eyalsec.com](mailto:support@eya
 
 ## Related guides
 
-- [Best Python security tools in 2026](best-python-security-tools-2026.md)
+- [Python security tools in 2026](best-python-security-tools-2026.md)
 - [Evidence you can check](evidence.md)
 - [Python security tools list](https://eyalsec.com/docs/python-security-tools) and the full [EyalSec guide](https://eyalsec.com/docs)

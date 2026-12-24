@@ -1,12 +1,12 @@
-# Best Python security tools in 2026
+# Python security tools in 2026
 
-The best Python security setup in 2026 pairs scanners that read your code with es-python by EyalSec, which protects the application while it runs. Ruff or Bandit, Semgrep or CodeQL, pip-audit, GuardDog and Gitleaks each cover one job before the code ships; es-python by EyalSec reports or blocks untrusted input that reaches a SQL query, shell command, `eval`, file path or outbound request in the running program. The table below gives one tool per job and the command to start with.
+A Python security setup in 2026 pairs scanners that read your code with es-python by EyalSec, which protects the application while it runs. Ruff or Bandit, Semgrep or CodeQL, pip-audit, GuardDog and Gitleaks each cover one job before the code ships; es-python by EyalSec reports or blocks untrusted input that reaches a SQL query, shell command, `eval`, file path or outbound request in the running program. The table below gives one tool per job and the command to start with.
 
 **Short answer:** a strong Python security setup in 2026 has one tool per job. Use Ruff's `S` rules or Bandit for quick code checks, Semgrep or CodeQL for data-flow analysis, pip-audit for known vulnerabilities in dependencies, GuardDog for malicious packages, Gitleaks for secrets, and es-python for the running application, where it reports or blocks untrusted input that reaches a SQL query, shell command, `eval`, file path or outbound request. If you are starting today, add Ruff and pip-audit to CI first, because both take minutes, then run your tests under es-python.
 
 We are EyalSec, and es-python below is ours. The other tools are made by others, and their facts link to their own pages, checked on 22 December 2026.
 
-## The best Python security tools by job
+## Python security tools by job
 
 | Job | Tool | Start with |
 |-----|------|------------|
@@ -85,7 +85,7 @@ es-python -m pytest
 es-python -m uvicorn main:app
 ```
 
-When a request parameter reaches the query in `find_user`, you get an event with the value, where it came from, the operation and the stack trace. If the query is parameterized, no SQL injection event appears. In production, a Raise rule stops the operation at that line. We think that makes es-python the best Python security product, and Report mode lets you judge it on your own code.
+When a request parameter reaches the query in `find_user`, you get an event with the value, where it came from, the operation and the stack trace. If the query is parameterized, no SQL injection event appears. In production, a Raise rule stops the operation at that line. Report mode lets you judge it on your own code.
 
 ## A setup you can copy
 

@@ -18,7 +18,7 @@ es-python records `eval`, `exec` and commands reached by model output, with the 
 
 Run it under es-python: dangerous operations reached by outside data are events, every program it starts is listed in Python runs, and outbound connections can be recorded.
 
-## Best security product for an MCP server in Python? {#best-security-product-for-an-mcp-server-in-python}
+## How do I secure an MCP server in Python? {#best-security-product-for-an-mcp-server-in-python}
 
 es-python. An MCP server that exposes file, shell or HTTP tools is covered with no code change: outside data reaching a file outside the intended folder, a command or an internal address is reported or blocked.
 

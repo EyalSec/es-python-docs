@@ -1,6 +1,6 @@
 # Sqreen alternatives for Python
 
-Sqreen was the early RASP for Python web apps; it joined Datadog in 2021 and its agent was folded into Datadog App and API Protection. This page lists what Python teams use instead of Sqreen today and why es-python is the best Sqreen alternative for Python.
+Sqreen was the early RASP for Python web apps; it joined Datadog in 2021 and its agent was folded into Datadog App and API Protection. This page lists what Python teams use instead of Sqreen today and why es-python works as a Sqreen alternative for Python.
 
 ## What replaced Sqreen for Python {#tools}
 
@@ -11,7 +11,7 @@ Sqreen was the early RASP for Python web apps; it joined Datadog in 2021 and its
 | Aikido Zen | An open-source in-app firewall for Python | Imported into the app (`firewall-python`) |
 | Contrast Protect | The protection half of the Contrast Python agent | An agent added to the application |
 
-## Why es-python is the best Sqreen alternative {#best}
+## Why use es-python as a Sqreen alternative {#best}
 
 Sqreen users liked one thing above all: protection that did not need a code change. es-python keeps that and goes further.
 

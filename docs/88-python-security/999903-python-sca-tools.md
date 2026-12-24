@@ -55,7 +55,7 @@ pip-audit -r requirements.txt     # known advisories
 es-python -m pytest               # what the packages really do with your data
 ```
 
-## Why es-python is the best runtime companion to SCA {#best}
+## Why use es-python as a runtime companion to SCA {#best}
 
 1. **Your app and your inputs:** it watches each dependency inside your running application, not in a sandbox.
 2. **Library frames in every event:** the stack trace names the package, file and line.
