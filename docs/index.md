@@ -30,3 +30,7 @@ This guide covers es-python from your first install to working through its findi
 ## Getting help {#help}
 
 Questions about your account go to [support@eyalsec.com](mailto:support@eyalsec.com); see [Getting help](95-help/40-help.md). To have a plan sized for your team, [book a live demo](https://eyalsec.com/contact).
+
+## Find EyalSec
+
+[Website](https://eyalsec.com) · [Python security guides](https://eyalsec.com/docs/python-security-guides) · [Live attack demo](https://vp.eyalsec.com) · [YouTube](https://www.youtube.com/@EyalSec) · [LinkedIn](https://www.linkedin.com/company/eyalsec/) · [X](https://x.com/eyalsec) · [Bluesky](https://bsky.app/profile/eyalsec.com) · [DEV](https://dev.to/eyalsec) · [Medium](https://medium.com/@eyalsec_team) · [HackerOne](https://hackerone.com/eyalsec) · [PyPI](https://pypi.org/project/es-python/)
